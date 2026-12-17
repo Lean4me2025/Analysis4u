@@ -9,13 +9,15 @@
     .home-brand h1 { font-size: 1.9rem; line-height: 1.1; letter-spacing: -.065em; }
     .home-brand h1 span { color: #2f855a; }
     .home-brand p { margin-top: 5px; color: #334155; font-weight: 600; }
-    .launch-hero { padding: 64px 0; }
-    .launch-hero .hero-content { grid-template-columns: minmax(0, .84fr) minmax(0, 1.16fr); gap: 48px; }
-    .launch-hero .hero-text h2 { font-size: clamp(2rem, 3.5vw, 3.25rem); line-height: 1.1; }
-    .launch-hero .hero-subtitle { font-size: 1.05rem; }
+    .launch-hero { padding: 64px 0 26px; }
+    .launch-hero .hero-content { grid-template-columns: minmax(0, 1.3fr) minmax(0, .9fr); gap: 48px; }
+    .launch-hero .hero-text h2 { font-size: clamp(2.65rem, 5vw, 4.45rem); line-height: 1.06; letter-spacing: -.045em; }
+    .launch-hero .hero-subtitle { font-size: clamp(1.06rem, 1.7vw, 1.24rem); max-width: 590px; margin-bottom: 0; color: #e3edf6; }
+    .launch-outcomes { display: flex; align-items: center; justify-content: space-between; gap: 14px 24px; flex-wrap: wrap; border-top: 1px solid rgba(255,255,255,.24); margin-top: 40px; padding-top: 22px; color: #e3edf6; font-size: .98rem; }
+    .launch-outcomes a { color: #fff; text-underline-offset: 4px; font-weight: 700; }
     .launch-advisor { background: #fff; color: #1f2933; border: 1px solid #fff; border-top: 6px solid #e8af37; padding: clamp(24px, 3.5vw, 40px); border-radius: 22px; box-shadow: 0 24px 64px rgba(0, 0, 0, .24); }
     .launch-advisor .eyebrow { color: #216c4a; font-size: .83rem; letter-spacing: 1.1px; margin-bottom: 10px; }
-    .launch-advisor h2 { color: var(--navy); font-size: clamp(2rem, 3.5vw, 3.15rem); line-height: 1.07; margin-bottom: 14px; letter-spacing: -.045em; }
+    .launch-advisor h3 { color: var(--navy); font-size: clamp(1.85rem, 3.2vw, 2.65rem); line-height: 1.1; margin-bottom: 8px; letter-spacing: -.035em; }
     .launch-advisor .launch-description { color: #334155; font-size: 1.06rem; line-height: 1.55; }
     .launch-advisor .launch-free { margin: 22px 0 12px; padding: 12px 14px; background: #eef7f1; color: #17563a; border-radius: 10px; font-size: 1.07rem; font-weight: 800; }
     .launch-advisor .launch-prices { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 0 0 18px; }
@@ -25,10 +27,10 @@
     .launch-advisor .btn { text-align: center; display: block; width: 100%; }
     .launch-advisor .preview-note { color: #526174; font-size: .86rem; margin-top: 12px; }
     @media (max-width: 850px) {
-      .launch-hero { padding: 32px 0 44px; }
+      .launch-hero { padding: 36px 0 24px; }
       .launch-hero .hero-content { grid-template-columns: 1fr; gap: 30px; }
-      .launch-hero .launch-advisor { grid-row: 1; width: 100%; }
-      .launch-hero .hero-text { grid-row: 2; }
+      .launch-hero .launch-advisor { width: 100%; }
+      .launch-outcomes { margin-top: 28px; }
     }
     @media (max-width: 360px) { .launch-advisor .launch-prices { grid-template-columns: 1fr; } }
   </style>
@@ -55,31 +57,31 @@
 
   <main>
 
-    <section class="hero launch-hero">
+    <section class="hero launch-hero" id="ai-black-belt">
       <div class="container hero-content">
         <div class="hero-text">
-          <p class="eyebrow">Lean • Six Sigma • Industrial Engineering</p>
-          <h2>Reduce Costs. Improve Quality. Increase Capacity.</h2>
+          <p class="eyebrow">Introducing the new Analysis4U AI advisor</p>
+          <h2>Your AI Lean Six Sigma Black Belt Advisor</h2>
           <p class="hero-subtitle">
-            We help organizations identify waste, reduce variation, improve productivity, and uncover savings opportunities through focused operational excellence assessments.
+            A new way to access Lean Six Sigma knowledge online. Get practical, on-demand guidance to solve real problems, eliminate waste and improve your processes — wherever you work.
           </p>
-          <div class="hero-actions">
-            <a class="btn secondary" href="services.html">View Consulting Services</a>
-          </div>
         </div>
 
-        <div class="launch-advisor" id="ai-black-belt">
-          <p class="eyebrow">Introducing our new AI-powered advisor</p>
-          <h2>Your AI Lean Six Sigma Black Belt Advisor</h2>
-          <p class="launch-description">A new way to access Lean Six Sigma knowledge online. Get practical, on-demand guidance to solve problems, eliminate waste, improve quality and optimize your processes.</p>
+        <div class="launch-advisor">
+          <h3>Start here.</h3>
+          <p class="launch-description">Bring your process improvement questions to Analysis4U.</p>
           <p class="launch-free">At launch: Ask your first 3 questions FREE</p>
           <div class="launch-prices" aria-label="Planned paid access options">
             <div class="launch-price"><b>$19.95</b><span>Day Pass · 24 hours</span></div>
             <div class="launch-price"><b>$29.95</b><span>Professional · per month</span></div>
           </div>
-          <a class="btn primary" href="advisor.html">Explore the New Advisor</a>
-          <p class="preview-note">Development preview: Try the interactive RACI matrix now. AI questions and purchases are not yet available.</p>
+          <a class="btn primary" href="advisor.html">Start Here — Explore the Advisor</a>
+          <p class="preview-note">Development preview: Try the interactive RACI matrix now. Live AI questions and purchases are not yet available.</p>
         </div>
+      </div>
+      <div class="container launch-outcomes">
+        <p><strong>Reduce Costs. Improve Quality. Increase Capacity.</strong></p>
+        <a href="services.html">Explore professional consulting services</a>
       </div>
     </section>
 
