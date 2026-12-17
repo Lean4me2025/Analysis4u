@@ -56,7 +56,7 @@ function showConversation(){
 document.querySelectorAll('[data-question]').forEach(b=>b.onclick=()=>{$('ai-question').value=b.dataset.question;$('ai-question').focus()});
 $('ai-form').addEventListener('submit',async e=>{
   e.preventDefault();if(pending)return;const q=$('ai-question').value.trim(),code=$('ai-code').value;
-  if(!q||!code)return;if(conversation.length>=8){aiStatus.textContent='Start a new conversation after five questions.';return;}
+  if(!q||!code)return;if(conversation.length>=10){aiStatus.textContent='Start a new conversation after five questions.';return;}
   pending=true;aiStatus.textContent='The advisor is working on your question…';showConversation();
   const next=[...conversation,{role:'user',content:q}];
   try{
