@@ -4,10 +4,21 @@
 .advisor{width:min(1120px,92%);margin:auto;padding:42px 0}.advisor h2,.advisor h3{color:var(--navy);margin-bottom:12px}.advisor p{margin:10px 0}.notice{border-left:4px solid var(--blue);background:#eef4f8;padding:16px;margin:20px 0}.panel{border:1px solid var(--border);border-radius:16px;padding:24px;margin:22px 0}.controls{display:flex;gap:10px;flex-wrap:wrap;align-items:end;margin:16px 0}.controls label{flex:1;min-width:180px}input,select,button{font:inherit;border:1px solid #a4b3c2;border-radius:6px;padding:8px;color:var(--navy);background:white}input{width:100%}button{cursor:pointer;font-weight:bold;padding:9px 14px}button:hover{background:#eef4f8}button.action{background:var(--navy);color:white}button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid #d69e2e;outline-offset:3px}.matrix-wrap{overflow-x:auto;margin:16px 0}table{border-collapse:collapse;width:100%;min-width:600px}th,td{border:1px solid var(--border);padding:9px;text-align:center}th{background:var(--navy);color:white}th:first-child,td:first-child{text-align:left}td[data-value="A"],td[data-value="A/R"]{background:#fce8c8}td[data-value="R"]{background:#dceafe}td[data-value="C"]{background:#d9efe2}td[data-value="I"]{background:#eceef1}td select{min-width:65px}.legend{display:flex;flex-wrap:wrap;gap:12px}.legend span{border:1px solid var(--border);border-radius:6px;padding:5px 10px}#validation{background:#eef4f8;padding:14px;margin:12px 0}#validation ul{padding-left:24px}.print-only{display:none}.remove{font-size:.8rem;padding:3px 6px;margin-left:5px}.pricing{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.pricing>div{border:1px solid var(--border);border-radius:12px;padding:16px}
 @media(max-width:700px){.pricing{grid-template-columns:1fr}.panel{padding:15px}}
 @media print{@page{size:landscape;margin:12mm}.site-header,.site-footer,.no-print,.notice,.controls,.pricing,.remove{display:none!important}.advisor{width:100%;padding:0}.panel{border:0;padding:0;margin:0}.matrix-wrap{overflow:visible}table{min-width:0;font-size:10pt}th,td{padding:5px;overflow-wrap:anywhere}th{background:white;color:black}td select{display:none}.print-only{display:inline}tr{break-inside:avoid}}
+.ai-panel{border-top:5px solid var(--gold);background:#f6f9fb}.ai-panel label{display:block;font-weight:700;margin:12px 0 5px}.ai-panel input,.ai-panel textarea{width:100%;font:inherit;border:1px solid #a4b3c2;border-radius:8px;padding:12px;background:white;color:var(--navy)}.ai-panel textarea{min-height:95px;resize:vertical}.ai-panel input[type=password]{max-width:360px}.ai-transcript{display:grid;gap:12px;margin-top:18px}.ai-message{white-space:pre-wrap;overflow-wrap:anywhere;background:white;border:1px solid var(--border);border-radius:10px;padding:14px}.ai-message.user{background:#dfedfa}.ai-message strong{display:block;color:var(--navy);margin-bottom:6px}.ai-panel button:disabled{cursor:not-allowed;opacity:.55}.ai-status{color:#36536e;min-height:1.5em}.ai-note{color:#526174;font-size:.92rem}.quick-questions{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.quick-questions button{font-size:.88rem;text-align:left}
 </style></head><body>
 <header class="site-header"><div class="container nav-container"><div class="brand"><h1>Analysis4U</h1><p>Lean &amp; Six Sigma Improvement Associates</p></div><nav class="nav-links"><a href="index.html">Home</a><a href="services.html">Services</a><a href="contact.html">Contact</a></nav></div></header>
-<main class="advisor"><div class="no-print"><h2>Your AI Lean Six Sigma Black Belt Advisor</h2><p>Identify root causes, reduce waste and improve quality, capacity and operational performance.</p><div class="notice"><strong>Development preview:</strong> the RACI tool below is functional locally in your browser. Live AI conversations, account access, payment and automated consultation registration are not connected. No payments are accepted. Use fictional or non-sensitive data for testing.</div>
+<main class="advisor"><div class="no-print"><h2>Your AI Lean Six Sigma Black Belt Advisor</h2><p>Identify root causes, reduce waste and improve quality, capacity and operational performance.</p><div class="notice"><strong>Development preview:</strong> the RACI tool below is functional locally in your browser. The AI conversation panel is a private backend test; a preview code and AI Gateway configuration are required. The RACI tool works locally. Public AI access, usage quotas, payments and account access are not yet enabled. Use fictional or non-sensitive data for testing.</div>
 <div class="pricing"><div><h3>Complimentary</h3><p>3 introductory questions (planned)</p></div><div><h3>$19.95</h3><p>24-hour Day Pass (planned)</p></div><div><h3>$29.95/month</h3><p>Professional subscription (planned)</p></div></div></div>
+<section class="panel ai-panel no-print" aria-labelledby="ai-test-title">
+<h2 id="ai-test-title">Ask the AI Black Belt Advisor</h2>
+<p>Start with a process improvement question. Get an explanation, practical steps and an example you can take back to work.</p>
+<form id="ai-form"><label for="ai-code">Private preview access code</label><input id="ai-code" type="password" autocomplete="off" maxlength="128" required placeholder="Enter your test access code"><label for="ai-question">What do you want to improve?</label><textarea id="ai-question" maxlength="2000" required placeholder="For example: How do I determine the root cause of recurring defects?"></textarea>
+<div class="quick-questions"><button type="button" data-question="Explain how to build a RACI matrix across the entire order-to-delivery value stream, with an example.">RACI matrix</button><button type="button" data-question="What are the eight wastes of Lean? Give a practical example of each.">Eight wastes of Lean</button><button type="button" data-question="How can I distinguish common-cause variation from special-cause variation in a control chart?">Control charts</button></div>
+<div class="controls"><button class="action" id="ai-send" type="submit">Ask the Advisor</button><button type="button" id="ai-clear">New conversation</button></div></form>
+<p class="ai-note">Private technical preview only. Do not enter confidential, proprietary, identifying, or sensitive information. AI responses may contain errors; verify methods and calculations before implementation.</p>
+<p class="ai-status" id="ai-status" role="status" aria-live="polite"></p><div class="ai-transcript" id="ai-transcript" aria-label="Conversation responses" aria-live="polite"></div>
+<div class="controls"><button type="button" id="ai-copy" disabled>Copy latest answer</button><button type="button" id="ai-download" disabled>Download conversation (.txt)</button></div>
+</section>
 <section class="panel"><h2>End-to-End RACI Matrix</h2><p>Start with the complete value stream, from the initiating event through the final customer outcome. Across the top, list all relevant functional roles, decision makers, process owners and stakeholders. Down the left, list process steps, decisions, deliverables and handoffs. Each intersection defines that role's involvement.</p>
 <div class="legend"><span>R — Responsible: performs work</span><span>A — Accountable: owns outcome</span><span>C — Consulted: provides input</span><span>I — Informed: receives updates</span><span>A/R — both</span><span>— Not assigned</span></div>
 <div class="controls no-print"><label>Value stream / project name<input id="project" maxlength="100" value="Order-to-delivery example"></label><button id="rename">Apply name</button></div><h3 id="report-title">Order-to-delivery example</h3>
@@ -32,4 +43,32 @@ $('reset').onclick=()=>{if(confirm('Discard edits and restore example?')){data=e
 function cell(v){v=String(v);if(/^[\s]*[=+\-@\t\r]/.test(v))v="'"+v;return '"'+v.replace(/"/g,'""')+'"'}
 $('csv').onclick=()=>{const rows=[['Analysis4U RACI',name],['Process activity',...data.roles],...data.rows];const url=URL.createObjectURL(new Blob(['\ufeff'+rows.map(r=>r.map(cell).join(',')).join('\r\n')],{type:'text/csv;charset=utf-8'}));const a=make('a');a.href=url;a.download='analysis4u-raci.csv';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000)};
 render();
+
+// Private AI preview: the server, not the browser, protects inference access.
+let conversation=[], pending=false;
+const aiStatus=$('ai-status');
+function showConversation(){
+  const t=$('ai-transcript');t.replaceChildren();
+  for(const m of conversation){const el=make('div');el.className='ai-message '+m.role;el.append(make('strong',m.role==='user'?'Your question':'AI Black Belt Advisor'),make('div',m.content));t.append(el);}
+  const hasAnswer=conversation.some(m=>m.role==='assistant');$('ai-copy').disabled=!hasAnswer||pending;$('ai-download').disabled=!hasAnswer||pending;
+  $('ai-send').disabled=pending;$('ai-clear').disabled=pending;
+}
+document.querySelectorAll('[data-question]').forEach(b=>b.onclick=()=>{$('ai-question').value=b.dataset.question;$('ai-question').focus()});
+$('ai-form').addEventListener('submit',async e=>{
+  e.preventDefault();if(pending)return;const q=$('ai-question').value.trim(),code=$('ai-code').value;
+  if(!q||!code)return;if(conversation.length>=8){aiStatus.textContent='Start a new conversation after five questions.';return;}
+  pending=true;aiStatus.textContent='The advisor is working on your question…';showConversation();
+  const next=[...conversation,{role:'user',content:q}];
+  try{
+    const r=await fetch('/api/advisor',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({previewCode:code,messages:next})});
+    const result=await r.json();if(!r.ok||typeof result.answer!=='string')throw new Error(result.error||'No answer was returned.');
+    conversation=[...next,{role:'assistant',content:result.answer}];$('ai-question').value='';aiStatus.textContent='Answer received. Copy or download it, or ask a follow-up.';
+  }catch(err){aiStatus.textContent=err.message||'Could not connect to the advisor. Try again later.';}
+  finally{pending=false;showConversation();}
+});
+$('ai-clear').onclick=()=>{conversation=[];aiStatus.textContent='New conversation started.';showConversation();$('ai-question').focus()};
+$('ai-copy').onclick=async()=>{const last=conversation.filter(m=>m.role==='assistant').at(-1);if(!last)return;try{await navigator.clipboard.writeText(last.content);aiStatus.textContent='Answer copied.';}catch{aiStatus.textContent='Copy is not available; select the answer text or use Download conversation.';}};
+$('ai-download').onclick=()=>{const content='Analysis4U AI Black Belt Advisor — educational guidance\n\n'+conversation.map(m=>(m.role==='user'?'QUESTION':'ANSWER')+'\n'+m.content).join('\n\n');const url=URL.createObjectURL(new Blob([content],{type:'text/plain;charset=utf-8'}));const a=make('a');a.href=url;a.download='analysis4u-advisor-conversation.txt';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);};
+showConversation();
+
 </script></body></html>
