@@ -23,9 +23,9 @@
     .launch-advisor h3 { color: var(--navy); font-size: clamp(1.85rem, 3.2vw, 2.65rem); line-height: 1.1; margin-bottom: 8px; letter-spacing: -.035em; }
     .launch-advisor .launch-description { color: #283647; font-size: 1.06rem; line-height: 1.55; }
     .launch-advisor .launch-free { margin: 20px 0 14px; padding: 12px 14px; background: #fff6d8; color: #0b1f35; border-radius: 10px; font-size: 1.15rem; font-weight: 800; }
-    .launch-advisor .launch-prices { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 16px 0 0; }
-    .launch-advisor .launch-price { border: 1px solid rgba(11,31,53,.25); background: rgba(255,255,255,.36); border-radius: 10px; padding: 10px 12px; }
-    .launch-advisor .launch-price b { display: block; font-size: 1.16rem; line-height: 1.3; color: #0b1f35; }
+    .launch-advisor .launch-prices { display: grid; grid-template-columns: 1fr; gap: 10px; margin: 14px 0 0; }
+    .launch-advisor .launch-price { display:block;text-decoration:none;text-align:center;border: 2px solid #0b1f35; background: #fff6d8; border-radius: 10px; padding: 14px 12px; font-size:clamp(1.12rem,2vw,1.32rem);font-weight:800;line-height:1.2;color:#0b1f35; } .launch-advisor .launch-price:hover{background:white;}.launch-advisor .launch-price:focus-visible{outline:3px solid #0b1f35;outline-offset:3px;}
+    .launch-advisor .launch-price b { display: block; font-size: 1.55rem; line-height: 1.3; color: #0b1f35; }
     .launch-advisor .launch-price span { color: #263648; font-size: .85rem; }
     .launch-advisor .btn.primary { text-align: center; display: block; width: 100%; background: #0b1f35; color: #fff; font-size: 1.1rem; }
     .launch-advisor .btn.primary:hover { background: #174a71; }
@@ -76,14 +76,13 @@
         <div class="launch-advisor">
           <h3>Start here.</h3>
           <p class="launch-description">Bring your process improvement questions to Analysis4U.</p>
-          <p class="launch-free">At launch: Ask your first 3 questions FREE</p>
-          <a class="btn primary" href="advisor.html">Start Here — Explore the Advisor</a>
-          <div class="launch-prices" aria-label="Planned one-time paid access options">
-            <div class="launch-price"><b>$19.99</b><span>4-Hour Pass</span></div>
-            <div class="launch-price"><b>$29.00</b><span>24-Hour Pass</span></div>
+          <a class="btn primary" style="margin-top:18px;padding:16px 12px;font-size:1.22rem" href="advisor.html?plan=free">Ask Your First 3 Questions FREE</a>
+          <div class="launch-prices" aria-label="One-time paid access options">
+            <a class="launch-price" href="advisor.html?plan=four_hour">Pay for 4-Hour Service<b>$19.99</b></a>
+            <a class="launch-price" href="advisor.html?plan=twenty_four_hour">Pay for 24-Hour Service<b>$29.00</b></a>
           </div>
-          <p style="margin-top:10px;font-size:.87rem;color:#263648;font-weight:700">One-time passes. No monthly subscription.</p>
-          <p class="preview-note">Development preview: Try the interactive RACI matrix, then print or export your results. Live AI questions and purchases are not yet available.</p>
+          <p style="margin-top:10px;font-size:.87rem;color:#263648;font-weight:700">Secure Stripe payment. One-time passes. No subscription.</p>
+          <p class="preview-note">Development preview: AI access and checkout are not yet enabled.</p>
         </div>
       </div>
       <div class="container launch-outcomes">

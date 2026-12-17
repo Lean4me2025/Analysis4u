@@ -5,27 +5,43 @@
 @media(max-width:700px){.pricing{grid-template-columns:1fr}.panel{padding:15px}}
 @media print{@page{size:landscape;margin:12mm}.site-header,.site-footer,.no-print,.notice,.controls,.pricing,.remove{display:none!important}.advisor{width:100%;padding:0}.panel{border:0;padding:0;margin:0}.matrix-wrap{overflow:visible}table{min-width:0;font-size:10pt}th,td{padding:5px;overflow-wrap:anywhere}th{background:white;color:black}td select{display:none}.print-only{display:inline}tr{break-inside:avoid}}
 .ai-panel{border-top:5px solid var(--gold);background:#f6f9fb}.ai-panel label{display:block;font-weight:700;margin:12px 0 5px}.ai-panel input,.ai-panel textarea{width:100%;font:inherit;border:1px solid #a4b3c2;border-radius:8px;padding:12px;background:white;color:var(--navy)}.ai-panel textarea{min-height:95px;resize:vertical}.ai-panel input[type=password]{max-width:360px}.ai-transcript{display:grid;gap:12px;margin-top:18px}.ai-message{white-space:pre-wrap;overflow-wrap:anywhere;background:white;border:1px solid var(--border);border-radius:10px;padding:14px}.ai-message.user{background:#dfedfa}.ai-message strong{display:block;color:var(--navy);margin-bottom:6px}.ai-panel button:disabled{cursor:not-allowed;opacity:.55}.ai-status{color:#36536e;min-height:1.5em}.ai-note{color:#526174;font-size:.92rem}.quick-questions{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.quick-questions button{font-size:.88rem;text-align:left}
+
+[hidden]{display:none!important}
+.choice-heading{text-align:center;padding:24px 0 22px}.choice-heading h2{font-size:clamp(1.9rem,4vw,3.2rem);line-height:1.12;letter-spacing:-.035em}.choice-heading p{color:#475569;font-size:1.12rem}
+.pricing{gap:20px}.pricing>div{display:flex;flex-direction:column;justify-content:space-between;text-align:center;gap:10px;padding:24px 18px;border:1px solid #c4d0dc;box-shadow:0 5px 20px rgba(15,32,50,.07)}.pricing .paid-choice{background:#fff7d9;border:2px solid #e5b43a}.choice-price{font-size:2.5rem;font-weight:800;line-height:1.1;color:#0b1f35}.choice-description{font-size:1rem;color:#374151}.choice-button{display:block;width:100%;min-height:76px;border:0;border-radius:10px;padding:14px 12px;font-weight:800;font-size:clamp(1.1rem,1.8vw,1.4rem);line-height:1.2;background:#0b1f35;color:white}.choice-button:hover{background:#174a71}.paid-choice .choice-button{background:#f6b832;color:#10253b}.paid-choice .choice-button:hover{background:#e6a31b}.choice-button:disabled{opacity:.65;cursor:wait}.choice-foot{text-align:center;color:#526174;font-size:.95rem;margin:22px auto!important}.choice-status{text-align:center;font-weight:700;color:#36536e;min-height:1.3em}.quiet-actions{max-width:540px;margin:24px auto;text-align:center;font-size:.95rem}.quiet-actions details{margin:16px 0}.quiet-actions input{max-width:320px;margin-top:12px}.workspace-actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.ask-primary{font-size:1.2rem;min-height:48px;background:#f6b832;color:#0b1f35;border:0}.ask-primary:hover{background:#e6a31b}
+@media(max-width:700px){.choice-heading{padding:5px 0 15px}.advisor{padding:24px 0}.pricing{gap:12px}.pricing>div{padding:18px}.choice-price{font-size:2rem}.choice-button{min-height:64px;font-size:1.25rem}}
 </style></head><body>
 <header class="site-header"><div class="container nav-container"><div class="brand"><h1>Analysis4U</h1><p>Lean &amp; Six Sigma Improvement Associates</p></div><nav class="nav-links"><a href="index.html">Home</a><a href="services.html">Services</a><a href="contact.html">Contact</a></nav></div></header>
-<main class="advisor"><div class="no-print"><h2>Your AI Lean Six Sigma Black Belt Advisor</h2><p>Identify root causes, reduce waste and improve quality, capacity and operational performance.</p><div class="notice"><strong>Development preview:</strong> the RACI tool below is functional locally in your browser. This development preview includes the RACI tool and a private AI test. Timed access and checkout appear only when their backend is configured. Use fictional or non-sensitive data while testing.</div>
-<div class="pricing"><div><h3>Complimentary</h3><p>3 introductory questions (planned)</p></div><div><h3>$19.99</h3><p>4-Hour Pass · one-time purchase (planned)</p></div><div><h3>$29.00</h3><p>24-Hour Pass · one-time purchase (planned)</p></div></div></div>
-<section class="panel ai-panel no-print" aria-labelledby="ai-test-title">
+<main class="advisor">
+<section id="choices" class="no-print">
+<div class="choice-heading"><h2>Your AI Lean Six Sigma Black Belt Advisor</h2><p>Choose your access and get practical answers.</p></div>
+<div class="pricing" aria-label="Choose your access">
+<div><div><h3>Try the Advisor</h3><p class="choice-price">FREE</p><p class="choice-description">3 complimentary questions</p></div><button type="button" class="choice-button" id="start-free">Start Free</button></div>
+<div class="paid-choice"><div><h3>4-Hour Access</h3><p class="choice-price">$19.99</p></div><button type="button" class="choice-button" id="buy-4h">Pay for 4-Hour Service</button></div>
+<div class="paid-choice"><div><h3>24-Hour Access</h3><p class="choice-price">$29.00</p></div><button type="button" class="choice-button" id="buy-24h">Pay for 24-Hour Service</button></div>
+</div>
+<p class="choice-foot">Secure payment through Stripe · One-time payment · No subscription</p>
+<p id="choice-status" class="choice-status" role="status" aria-live="polite"></p>
+<div class="quiet-actions"><button id="refresh-access" type="button" hidden>Refresh access</button><div id="return-workspace" hidden><button type="button" id="resume-workspace">Return to my advisor</button></div><details><summary>Already paid? Recover access</summary><label for="recover-code">Private access code</label><input id="recover-code" type="password" maxlength="120" autocomplete="off"><button id="recover-access" type="button">Recover pass</button></details><a href="contact.html">I Need More Assistance</a></div>
+</section>
+<section id="ai-workspace" class="panel ai-panel no-print" aria-labelledby="ai-test-title" hidden>
 <h2 id="ai-test-title">Ask the AI Black Belt Advisor</h2>
-<p>Start with a process improvement question. Get an explanation, practical steps and an example you can take back to work.</p>
-<div id="access-box" hidden style="background:white;border:1px solid var(--border);border-radius:12px;padding:16px;margin:14px 0"><h3>Your advisor access</h3><p id="access-status" role="status" aria-live="polite"></p><div class="controls"><button type="button" id="refresh-access">Refresh access</button><button type="button" id="buy-4h" disabled>4-hour pass — $19.99</button><button type="button" id="buy-24h" disabled>24-hour pass — $29.00</button></div><p class="ai-note">One-time purchases. Your pass activates after Stripe confirms payment. Complimentary access is limited to 3 questions per browser, subject to network abuse limits; paid passes have a fair-use limit of 30 questions per one-hour window.</p><div id="recovery-display" hidden><p>Keep your private access code to move an active pass to another computer. Do not share it publicly.</p><button type="button" id="copy-access-code">Copy access code</button></div><details style="margin-top:12px"><summary>Already purchased? Recover your active pass</summary><label for="recover-code">Private access code</label><input id="recover-code" type="password" maxlength="120" autocomplete="off"><button id="recover-access" type="button" style="margin-top:10px">Recover pass</button></details></div><form id="ai-form"><div id="private-code"><label for="ai-code">Private preview access code</label><input id="ai-code" type="password" autocomplete="off" maxlength="128" required placeholder="Enter your test access code"></div><label for="ai-question">What do you want to improve?</label><textarea id="ai-question" maxlength="2000" required placeholder="For example: How do I determine the root cause of recurring defects?"></textarea>
-<div class="quick-questions"><button type="button" data-question="Explain how to build a RACI matrix across the entire order-to-delivery value stream, with an example.">RACI matrix</button><button type="button" data-question="What are the eight wastes of Lean? Give a practical example of each.">Eight wastes of Lean</button><button type="button" data-question="How can I distinguish common-cause variation from special-cause variation in a control chart?">Control charts</button></div>
-<div class="controls"><button class="action" id="ai-send" type="submit">Ask the Advisor</button><button type="button" id="ai-clear">New conversation</button></div></form>
-<p class="ai-note">Private technical preview only. Do not enter confidential, proprietary, identifying, or sensitive information. AI responses may contain errors; verify methods and calculations before implementation.</p>
+<p>Ask a process improvement question. Get practical steps and examples you can take back to work.</p>
+<div id="access-box" hidden><p id="access-status" role="status" aria-live="polite"></p><div class="workspace-actions"><button id="show-choices" type="button">View access options</button><button id="toggle-raci" type="button">Open RACI matrix</button><div id="recovery-display" hidden><button type="button" id="copy-access-code">Copy private access code</button></div></div><p id="fair-use-note" class="ai-note" hidden>Paid passes include up to 30 questions per one-hour window. Save your private access code if you need to use another device.</p></div>
+<form id="ai-form"><div id="private-code" hidden><label for="ai-code">Private preview access code</label><input id="ai-code" type="password" autocomplete="off" maxlength="128" placeholder="Enter your test access code"></div><label for="ai-question">What do you want to improve?</label><textarea id="ai-question" maxlength="2000" required placeholder="For example: How do I determine the root cause of recurring defects?"></textarea>
+<div class="controls"><button class="ask-primary" id="ai-send" type="submit">Ask the Advisor</button><button type="button" id="ai-clear">New conversation</button></div><div class="quick-questions"><button type="button" data-question="Explain how to build a RACI matrix across the entire order-to-delivery value stream, with an example.">RACI matrix</button><button type="button" data-question="What are the eight wastes of Lean? Give a practical example of each.">Eight wastes of Lean</button><button type="button" data-question="How can I distinguish common-cause variation from special-cause variation in a control chart?">Control charts</button></div>
+</form>
+<p class="ai-note">Do not enter confidential, proprietary, identifying, or sensitive information. AI responses may contain errors; verify methods and calculations before implementation.</p>
 <p class="ai-status" id="ai-status" role="status" aria-live="polite"></p><div class="ai-transcript" id="ai-transcript" aria-label="Conversation responses" aria-live="polite"></div>
 <div class="controls"><button type="button" id="ai-copy" disabled>Copy latest answer</button><button type="button" id="ai-download" disabled>Download conversation (.txt)</button></div>
 </section>
-<section class="panel"><h2>End-to-End RACI Matrix</h2><p>Start with the complete value stream, from the initiating event through the final customer outcome. Across the top, list all relevant functional roles, decision makers, process owners and stakeholders. Down the left, list process steps, decisions, deliverables and handoffs. Each intersection defines that role's involvement.</p>
+<section id="raci-panel" class="panel" hidden><h2>End-to-End RACI Matrix</h2><p>Start with the complete value stream, from the initiating event through the final customer outcome. Across the top, list all relevant functional roles, decision makers, process owners and stakeholders. Down the left, list process steps, decisions, deliverables and handoffs. Each intersection defines that role's involvement.</p>
 <div class="legend"><span>R — Responsible: performs work</span><span>A — Accountable: owns outcome</span><span>C — Consulted: provides input</span><span>I — Informed: receives updates</span><span>A/R — both</span><span>— Not assigned</span></div>
 <div class="controls no-print"><label>Value stream / project name<input id="project" maxlength="100" value="Order-to-delivery example"></label><button id="rename">Apply name</button></div><h3 id="report-title">Order-to-delivery example</h3>
 <div class="controls no-print"><label>New stakeholder / functional role<input id="role" maxlength="60" placeholder="e.g. Customer service"></label><button id="add-role">Add role</button><label>New process activity<input id="activity" maxlength="100" placeholder="e.g. Confirm delivery"></label><button id="add-activity">Add activity</button></div>
 <div class="matrix-wrap"><table id="matrix" aria-label="Editable RACI matrix"></table></div><div id="validation" role="status" aria-live="polite"></div>
 <div class="controls no-print"><button class="action" id="print">Print / Save as PDF</button><button id="csv">Download CSV</button><button id="reset">Reset example</button></div><p class="no-print">Print opens your browser's print dialog; choose Save as PDF to keep a copy. CSV opens in spreadsheet software. Assign exactly one accountable role and at least one responsible role per activity. Confirm assignments with the actual stakeholders.</p><p>Analysis4U.net | Clarity. Accountability. Performance.</p></section>
-<section class="panel no-print"><h3>I Need More Assistance</h3><p>Need a longer AI access period, one-on-one Lean Six Sigma training, or hands-on help with a project? Contact us to discuss a tailored access arrangement, individual training, or a professional Black Belt consultation. We can help you put the knowledge into practice.</p><a class="btn primary" href="contact.html">I Need More Assistance</a></section></main><footer class="site-footer"><div class="container">© 2026 Lean &amp; Six Sigma Improvement Associates</div></footer>
+<section id="workspace-assistance" class="no-print quiet-actions" hidden><a href="contact.html">I Need More Assistance</a></section></main><footer class="site-footer"><div class="container">© 2026 Lean &amp; Six Sigma Improvement Associates</div></footer>
 <script>
 'use strict';
 const $=id=>document.getElementById(id);
@@ -75,26 +91,72 @@ async function accessCall(action,more={}){
  const response=await fetch('/api/access',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action,...more})});
  const data=await response.json();if(!response.ok)throw new Error(data.error||'Access service unavailable.');return data;
 }
+const params=new URLSearchParams(location.search);
+const isPrivate=params.get('preview')==='1';
+let workspaceOpen=false;
+function choiceMessage(message){$('choice-status').textContent=message;}
+function showChoices(){
+ workspaceOpen=false;$('choices').hidden=false;$('ai-workspace').hidden=true;$('raci-panel').hidden=true;$('workspace-assistance').hidden=true;
+ $('return-workspace').hidden=!activeAccess?.paid&&!conversation.length;
+ $('toggle-raci').textContent='Open RACI matrix';
+}
+function showWorkspace(){
+ workspaceOpen=true;$('choices').hidden=true;$('ai-workspace').hidden=false;$('workspace-assistance').hidden=false;
+ $('private-code').hidden=!isPrivate;$('ai-code').required=isPrivate;
+ $('access-box').hidden=false;
+ $('show-choices').hidden=isPrivate;
+ if(isPrivate){$('access-status').textContent='Private technical preview';$('raci-panel').hidden=false;$('toggle-raci').textContent='Hide RACI matrix';}
+}
 function displayAccess(data){
- publicAccess=true;activeAccess=data;$('access-box').hidden=false;$('private-code').hidden=true;$('ai-code').required=false;
+ publicAccess=true;activeAccess=data;
  $('access-status').textContent=data.paid?'Active pass — expires '+new Date(data.expiresAt).toLocaleString()+'.':data.freeRemaining+' of 3 complimentary questions remaining.';
- $('buy-4h').disabled=!data.checkoutAvailable||data.paid||accessBusy;$('buy-24h').disabled=!data.checkoutAvailable||data.paid||accessBusy;
  $('recovery-display').hidden=!data.paid||!data.accessCode;
+ $('fair-use-note').hidden=!data.paid;
+ $('return-workspace').hidden=!data.paid&&!conversation.length;
+ if(!data.paid&&data.freeRemaining===0&&workspaceOpen){$('access-status').textContent='Your complimentary questions are used. Choose a paid pass to continue.';}
 }
+function previewUnavailable(){choiceMessage('Access is not yet available in this development preview. No payment is collected.');}
+function setBusy(b){accessBusy=b;for(const id of ['start-free','buy-4h','buy-24h','recover-access','refresh-access'])$(id).disabled=b;}
 async function refreshAccess(){
- try{const data=await accessCall('status');displayAccess(data);}
- catch(err){if(publicAccess||new URLSearchParams(location.search).has('checkout')){$('access-box').hidden=false;$('access-status').textContent=err.message;}}
+ if(isPrivate)return;
+ try{const d=await accessCall('status');displayAccess(d);return d;}
+ catch(err){if(workspaceOpen)$('access-status').textContent='Unable to refresh access. Please try again.';else previewUnavailable();return null;}
 }
-$('refresh-access').onclick=()=>refreshAccess();
+async function startFree(){
+ if(accessBusy)return;setBusy(true);choiceMessage('Opening your advisor…');
+ try{const d=await accessCall('status');displayAccess(d);if(d.paid||d.freeRemaining>0){showWorkspace();choiceMessage('');$('ai-question').focus();}else choiceMessage('Your 3 free questions have been used. Choose a paid pass to continue.');}
+ catch{previewUnavailable();}finally{setBusy(false);}
+}
 async function buyPass(plan){
- if(accessBusy||!activeAccess?.checkoutAvailable)return;accessBusy=true;displayAccess(activeAccess);$('access-status').textContent='Preparing secure Stripe Checkout…';
- try{const data=await accessCall('checkout',{plan});const u=new URL(data.url);if(u.protocol!=='https:'||u.hostname!=='checkout.stripe.com')throw new Error('Checkout returned an unexpected address.');location.assign(u.href);}
- catch(err){$('access-status').textContent=err.message;}
- finally{accessBusy=false;if(activeAccess){$('buy-4h').disabled=!activeAccess.checkoutAvailable||activeAccess.paid;$('buy-24h').disabled=!activeAccess.checkoutAvailable||activeAccess.paid;}}
+ if(accessBusy)return;setBusy(true);choiceMessage('Opening secure payment…');
+ try{
+  const current=await accessCall('status');displayAccess(current);
+  if(current.paid){showWorkspace();choiceMessage('');return;}
+  if(!current.checkoutAvailable){previewUnavailable();return;}
+  const data=await accessCall('checkout',{plan});const u=new URL(data.url);
+  if(u.protocol!=='https:'||u.hostname!=='checkout.stripe.com')throw new Error('Checkout returned an unexpected address.');
+  location.assign(u.href);
+ }catch(err){choiceMessage(activeAccess?.checkoutAvailable?(err.message||'Unable to open checkout. Please try again.'): 'Access is not yet available in this development preview. No payment is collected.');}finally{setBusy(false);}
 }
-$('buy-4h').onclick=()=>buyPass('four_hour');$('buy-24h').onclick=()=>buyPass('twenty_four_hour');
-$('recover-access').onclick=async()=>{try{const data=await accessCall('recover',{code:$('recover-code').value.trim()});$('recover-code').value='';displayAccess(data);}catch(err){$('access-status').textContent=err.message;}};
+$('start-free').onclick=startFree;
+$('buy-4h').onclick=()=>buyPass('four_hour');
+$('buy-24h').onclick=()=>buyPass('twenty_four_hour');
+$('show-choices').onclick=showChoices;
+$('resume-workspace').onclick=showWorkspace;
+$('toggle-raci').onclick=()=>{const p=$('raci-panel');p.hidden=!p.hidden;$('toggle-raci').textContent=p.hidden?'Open RACI matrix':'Hide RACI matrix';if(!p.hidden)p.scrollIntoView({behavior:'smooth',block:'start'});};
+$('refresh-access').onclick=async()=>{const d=await refreshAccess();if(d?.paid){$('refresh-access').hidden=true;showWorkspace();choiceMessage('');}else if(d)choiceMessage('Payment confirmation is still processing. Please refresh shortly.');};
+$('recover-access').onclick=async()=>{if(accessBusy)return;setBusy(true);try{const d=await accessCall('recover',{code:$('recover-code').value.trim()});$('recover-code').value='';displayAccess(d);showWorkspace();choiceMessage('');}catch(err){choiceMessage(err.message);}finally{setBusy(false);}};
 $('copy-access-code').onclick=async()=>{if(!activeAccess?.accessCode)return;try{await navigator.clipboard.writeText(activeAccess.accessCode);$('access-status').textContent='Private access code copied. Keep it somewhere safe.';}catch{$('access-status').textContent='Clipboard unavailable. Please contact us for recovery assistance.';}};
-if(new URLSearchParams(location.search).get('checkout')==='success'){$('access-box').hidden=false;$('access-status').textContent='Payment confirmation is being processed. Refresh access in a moment.';}
-refreshAccess();
+async function init(){
+ if(isPrivate){showWorkspace();return;}
+ const plan=params.get('plan'),checkout=params.get('checkout');
+ if(plan||checkout){const clean=new URL(location.href);clean.searchParams.delete('plan');clean.searchParams.delete('checkout');history.replaceState(null,'',clean);}
+ if(plan==='four_hour'||plan==='twenty_four_hour'){await buyPass(plan);return;}
+ if(plan==='free'){await startFree();return;}
+ const d=await refreshAccess();
+ if(d?.paid){showWorkspace();choiceMessage('');}
+ else if(checkout==='success'){$('refresh-access').hidden=false;choiceMessage('Checking payment confirmation…');for(let attempt=0;attempt<5;attempt++){await new Promise(resolve=>setTimeout(resolve,2500));if(workspaceOpen)return;const updated=await refreshAccess();if(updated?.paid){$('refresh-access').hidden=true;showWorkspace();choiceMessage('');return;}}choiceMessage('Payment confirmation is still processing. Refresh access shortly or contact us.');}
+ else if(checkout==='cancel')choiceMessage('Checkout canceled. No new pass was activated.');
+}
+init();
 </script></body></html>
