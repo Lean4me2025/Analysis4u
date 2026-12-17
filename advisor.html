@@ -7,12 +7,12 @@
 .ai-panel{border-top:5px solid var(--gold);background:#f6f9fb}.ai-panel label{display:block;font-weight:700;margin:12px 0 5px}.ai-panel input,.ai-panel textarea{width:100%;font:inherit;border:1px solid #a4b3c2;border-radius:8px;padding:12px;background:white;color:var(--navy)}.ai-panel textarea{min-height:95px;resize:vertical}.ai-panel input[type=password]{max-width:360px}.ai-transcript{display:grid;gap:12px;margin-top:18px}.ai-message{white-space:pre-wrap;overflow-wrap:anywhere;background:white;border:1px solid var(--border);border-radius:10px;padding:14px}.ai-message.user{background:#dfedfa}.ai-message strong{display:block;color:var(--navy);margin-bottom:6px}.ai-panel button:disabled{cursor:not-allowed;opacity:.55}.ai-status{color:#36536e;min-height:1.5em}.ai-note{color:#526174;font-size:.92rem}.quick-questions{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.quick-questions button{font-size:.88rem;text-align:left}
 </style></head><body>
 <header class="site-header"><div class="container nav-container"><div class="brand"><h1>Analysis4U</h1><p>Lean &amp; Six Sigma Improvement Associates</p></div><nav class="nav-links"><a href="index.html">Home</a><a href="services.html">Services</a><a href="contact.html">Contact</a></nav></div></header>
-<main class="advisor"><div class="no-print"><h2>Your AI Lean Six Sigma Black Belt Advisor</h2><p>Identify root causes, reduce waste and improve quality, capacity and operational performance.</p><div class="notice"><strong>Development preview:</strong> the RACI tool below is functional locally in your browser. The AI conversation panel is a private backend test; a preview code and AI Gateway configuration are required. The RACI tool works locally. Public AI access, usage quotas, payments and account access are not yet enabled. Use fictional or non-sensitive data for testing.</div>
+<main class="advisor"><div class="no-print"><h2>Your AI Lean Six Sigma Black Belt Advisor</h2><p>Identify root causes, reduce waste and improve quality, capacity and operational performance.</p><div class="notice"><strong>Development preview:</strong> the RACI tool below is functional locally in your browser. This development preview includes the RACI tool and a private AI test. Timed access and checkout appear only when their backend is configured. Use fictional or non-sensitive data while testing.</div>
 <div class="pricing"><div><h3>Complimentary</h3><p>3 introductory questions (planned)</p></div><div><h3>$19.99</h3><p>4-Hour Pass · one-time purchase (planned)</p></div><div><h3>$29.00</h3><p>24-Hour Pass · one-time purchase (planned)</p></div></div></div>
 <section class="panel ai-panel no-print" aria-labelledby="ai-test-title">
 <h2 id="ai-test-title">Ask the AI Black Belt Advisor</h2>
 <p>Start with a process improvement question. Get an explanation, practical steps and an example you can take back to work.</p>
-<form id="ai-form"><label for="ai-code">Private preview access code</label><input id="ai-code" type="password" autocomplete="off" maxlength="128" required placeholder="Enter your test access code"><label for="ai-question">What do you want to improve?</label><textarea id="ai-question" maxlength="2000" required placeholder="For example: How do I determine the root cause of recurring defects?"></textarea>
+<div id="access-box" hidden style="background:white;border:1px solid var(--border);border-radius:12px;padding:16px;margin:14px 0"><h3>Your advisor access</h3><p id="access-status" role="status" aria-live="polite"></p><div class="controls"><button type="button" id="refresh-access">Refresh access</button><button type="button" id="buy-4h" disabled>4-hour pass — $19.99</button><button type="button" id="buy-24h" disabled>24-hour pass — $29.00</button></div><p class="ai-note">One-time purchases. Your pass activates after Stripe confirms payment. Complimentary access is limited to 3 questions per browser, subject to network abuse limits; paid passes have a fair-use limit of 30 questions per one-hour window.</p><div id="recovery-display" hidden><p>Keep your private access code to move an active pass to another computer. Do not share it publicly.</p><button type="button" id="copy-access-code">Copy access code</button></div><details style="margin-top:12px"><summary>Already purchased? Recover your active pass</summary><label for="recover-code">Private access code</label><input id="recover-code" type="password" maxlength="120" autocomplete="off"><button id="recover-access" type="button" style="margin-top:10px">Recover pass</button></details></div><form id="ai-form"><div id="private-code"><label for="ai-code">Private preview access code</label><input id="ai-code" type="password" autocomplete="off" maxlength="128" required placeholder="Enter your test access code"></div><label for="ai-question">What do you want to improve?</label><textarea id="ai-question" maxlength="2000" required placeholder="For example: How do I determine the root cause of recurring defects?"></textarea>
 <div class="quick-questions"><button type="button" data-question="Explain how to build a RACI matrix across the entire order-to-delivery value stream, with an example.">RACI matrix</button><button type="button" data-question="What are the eight wastes of Lean? Give a practical example of each.">Eight wastes of Lean</button><button type="button" data-question="How can I distinguish common-cause variation from special-cause variation in a control chart?">Control charts</button></div>
 <div class="controls"><button class="action" id="ai-send" type="submit">Ask the Advisor</button><button type="button" id="ai-clear">New conversation</button></div></form>
 <p class="ai-note">Private technical preview only. Do not enter confidential, proprietary, identifying, or sensitive information. AI responses may contain errors; verify methods and calculations before implementation.</p>
@@ -45,7 +45,7 @@ $('csv').onclick=()=>{const rows=[['Analysis4U RACI',name],['Process activity',.
 render();
 
 // Private AI preview: the server, not the browser, protects inference access.
-let conversation=[], pending=false;
+let conversation=[], pending=false, publicAccess=false, activeAccess=null, accessBusy=false;
 const aiStatus=$('ai-status');
 function showConversation(){
   const t=$('ai-transcript');t.replaceChildren();
@@ -55,8 +55,8 @@ function showConversation(){
 }
 document.querySelectorAll('[data-question]').forEach(b=>b.onclick=()=>{$('ai-question').value=b.dataset.question;$('ai-question').focus()});
 $('ai-form').addEventListener('submit',async e=>{
-  e.preventDefault();if(pending)return;const q=$('ai-question').value.trim(),code=$('ai-code').value;
-  if(!q||!code)return;if(conversation.length>=10){aiStatus.textContent='Start a new conversation after five questions.';return;}
+  e.preventDefault();if(pending)return;const q=$('ai-question').value.trim(),code=publicAccess?'':$('ai-code').value;
+  if(!q||(!publicAccess&&!code))return;if(conversation.length>=10){aiStatus.textContent='Start a new conversation after five questions.';return;}
   pending=true;aiStatus.textContent='The advisor is working on your question…';showConversation();
   const next=[...conversation,{role:'user',content:q}];
   try{
@@ -64,11 +64,37 @@ $('ai-form').addEventListener('submit',async e=>{
     const result=await r.json();if(!r.ok||typeof result.answer!=='string')throw new Error(result.error||'No answer was returned.');
     conversation=[...next,{role:'assistant',content:result.answer}];$('ai-question').value='';aiStatus.textContent='Answer received. Copy or download it, or ask a follow-up.';
   }catch(err){aiStatus.textContent=err.message||'Could not connect to the advisor. Try again later.';}
-  finally{pending=false;showConversation();}
+  finally{pending=false;showConversation();if(publicAccess)await refreshAccess();}
 });
 $('ai-clear').onclick=()=>{conversation=[];aiStatus.textContent='New conversation started.';showConversation();$('ai-question').focus()};
 $('ai-copy').onclick=async()=>{const last=conversation.filter(m=>m.role==='assistant').at(-1);if(!last)return;try{await navigator.clipboard.writeText(last.content);aiStatus.textContent='Answer copied.';}catch{aiStatus.textContent='Copy is not available; select the answer text or use Download conversation.';}};
 $('ai-download').onclick=()=>{const content='Analysis4U AI Black Belt Advisor — educational guidance\n\n'+conversation.map(m=>(m.role==='user'?'QUESTION':'ANSWER')+'\n'+m.content).join('\n\n');const url=URL.createObjectURL(new Blob([content],{type:'text/plain;charset=utf-8'}));const a=make('a');a.href=url;a.download='analysis4u-advisor-conversation.txt';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);};
 showConversation();
 
+async function accessCall(action,more={}){
+ const response=await fetch('/api/access',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action,...more})});
+ const data=await response.json();if(!response.ok)throw new Error(data.error||'Access service unavailable.');return data;
+}
+function displayAccess(data){
+ publicAccess=true;activeAccess=data;$('access-box').hidden=false;$('private-code').hidden=true;$('ai-code').required=false;
+ $('access-status').textContent=data.paid?'Active pass — expires '+new Date(data.expiresAt).toLocaleString()+'.':data.freeRemaining+' of 3 complimentary questions remaining.';
+ $('buy-4h').disabled=!data.checkoutAvailable||data.paid||accessBusy;$('buy-24h').disabled=!data.checkoutAvailable||data.paid||accessBusy;
+ $('recovery-display').hidden=!data.paid||!data.accessCode;
+}
+async function refreshAccess(){
+ try{const data=await accessCall('status');displayAccess(data);}
+ catch(err){if(publicAccess||new URLSearchParams(location.search).has('checkout')){$('access-box').hidden=false;$('access-status').textContent=err.message;}}
+}
+$('refresh-access').onclick=()=>refreshAccess();
+async function buyPass(plan){
+ if(accessBusy||!activeAccess?.checkoutAvailable)return;accessBusy=true;displayAccess(activeAccess);$('access-status').textContent='Preparing secure Stripe Checkout…';
+ try{const data=await accessCall('checkout',{plan});const u=new URL(data.url);if(u.protocol!=='https:'||u.hostname!=='checkout.stripe.com')throw new Error('Checkout returned an unexpected address.');location.assign(u.href);}
+ catch(err){$('access-status').textContent=err.message;}
+ finally{accessBusy=false;if(activeAccess){$('buy-4h').disabled=!activeAccess.checkoutAvailable||activeAccess.paid;$('buy-24h').disabled=!activeAccess.checkoutAvailable||activeAccess.paid;}}
+}
+$('buy-4h').onclick=()=>buyPass('four_hour');$('buy-24h').onclick=()=>buyPass('twenty_four_hour');
+$('recover-access').onclick=async()=>{try{const data=await accessCall('recover',{code:$('recover-code').value.trim()});$('recover-code').value='';displayAccess(data);}catch(err){$('access-status').textContent=err.message;}};
+$('copy-access-code').onclick=async()=>{if(!activeAccess?.accessCode)return;try{await navigator.clipboard.writeText(activeAccess.accessCode);$('access-status').textContent='Private access code copied. Keep it somewhere safe.';}catch{$('access-status').textContent='Clipboard unavailable. Please contact us for recovery assistance.';}};
+if(new URLSearchParams(location.search).get('checkout')==='success'){$('access-box').hidden=false;$('access-status').textContent='Payment confirmation is being processed. Refresh access in a moment.';}
+refreshAccess();
 </script></body></html>
