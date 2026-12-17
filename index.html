@@ -3,17 +3,44 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Lean & Six Sigma Improvement Associates</title>
+  <title>Analysis4U | AI Lean Six Sigma Black Belt Advisor</title>
   <link rel="stylesheet" href="style.css" />
+  <style>
+    .home-brand h1 { font-size: 1.9rem; line-height: 1.1; letter-spacing: -.065em; }
+    .home-brand h1 span { color: #2f855a; }
+    .home-brand p { margin-top: 5px; color: #334155; font-weight: 600; }
+    .launch-hero { padding: 64px 0; }
+    .launch-hero .hero-content { grid-template-columns: minmax(0, .84fr) minmax(0, 1.16fr); gap: 48px; }
+    .launch-hero .hero-text h2 { font-size: clamp(2rem, 3.5vw, 3.25rem); line-height: 1.1; }
+    .launch-hero .hero-subtitle { font-size: 1.05rem; }
+    .launch-advisor { background: #fff; color: #1f2933; border: 1px solid #fff; border-top: 6px solid #e8af37; padding: clamp(24px, 3.5vw, 40px); border-radius: 22px; box-shadow: 0 24px 64px rgba(0, 0, 0, .24); }
+    .launch-advisor .eyebrow { color: #216c4a; font-size: .83rem; letter-spacing: 1.1px; margin-bottom: 10px; }
+    .launch-advisor h2 { color: var(--navy); font-size: clamp(2rem, 3.5vw, 3.15rem); line-height: 1.07; margin-bottom: 14px; letter-spacing: -.045em; }
+    .launch-advisor .launch-description { color: #334155; font-size: 1.06rem; line-height: 1.55; }
+    .launch-advisor .launch-free { margin: 22px 0 12px; padding: 12px 14px; background: #eef7f1; color: #17563a; border-radius: 10px; font-size: 1.07rem; font-weight: 800; }
+    .launch-advisor .launch-prices { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 0 0 18px; }
+    .launch-advisor .launch-price { border: 1px solid #d9e2ec; border-radius: 10px; padding: 10px 12px; }
+    .launch-advisor .launch-price b { display: block; font-size: 1.16rem; line-height: 1.3; color: #0b1f35; }
+    .launch-advisor .launch-price span { color: #526174; font-size: .85rem; }
+    .launch-advisor .btn { text-align: center; display: block; width: 100%; }
+    .launch-advisor .preview-note { color: #526174; font-size: .86rem; margin-top: 12px; }
+    @media (max-width: 850px) {
+      .launch-hero { padding: 32px 0 44px; }
+      .launch-hero .hero-content { grid-template-columns: 1fr; gap: 30px; }
+      .launch-hero .launch-advisor { grid-row: 1; width: 100%; }
+      .launch-hero .hero-text { grid-row: 2; }
+    }
+    @media (max-width: 360px) { .launch-advisor .launch-prices { grid-template-columns: 1fr; } }
+  </style>
 </head>
 
 <body>
 
   <header class="site-header">
     <div class="container nav-container">
-      <div class="brand">
-        <h1>Lean & Six Sigma Improvement Associates</h1>
-        <p>Operational Excellence • Process Improvement • Quality Performance</p>
+      <div class="brand home-brand">
+        <h1>Analysis<span>4U</span></h1>
+        <p>Lean &amp; Six Sigma Improvement Associates</p>
       </div>
 
       <nav class="nav-links">
@@ -28,7 +55,7 @@
 
   <main>
 
-    <section class="hero">
+    <section class="hero launch-hero">
       <div class="container hero-content">
         <div class="hero-text">
           <p class="eyebrow">Lean • Six Sigma • Industrial Engineering</p>
@@ -41,14 +68,17 @@
           </div>
         </div>
 
-        <div class="hero-card" id="ai-black-belt">
-          <p class="eyebrow" style="font-size:.78rem;margin-bottom:8px">Analysis4U • Artificial Intelligence</p>
-          <h3 style="font-size:1.65rem;line-height:1.2">Your AI Lean Six Sigma Black Belt Advisor</h3>
-          <p>Get practical guidance on process improvement, root cause analysis, quality, productivity and operational performance.</p>
-          <p style="margin-top:16px;color:#ffe8a3;font-weight:700">Planned access: 3 complimentary questions</p>
-          <p style="font-size:.95rem;margin-top:4px">Day Pass: $19.95 / 24 hours<br>Professional: $29.95 / month</p>
-          <p style="margin-top:20px"><a class="btn primary" href="advisor.html">Explore the Advisor Preview</a></p>
-          <p style="margin-top:12px;font-size:.85rem;color:#e6edf5">Try the interactive RACI matrix. Live AI and payments are not available yet.</p>
+        <div class="launch-advisor" id="ai-black-belt">
+          <p class="eyebrow">Introducing our new AI-powered advisor</p>
+          <h2>Your AI Lean Six Sigma Black Belt Advisor</h2>
+          <p class="launch-description">A new way to access Lean Six Sigma knowledge online. Get practical, on-demand guidance to solve problems, eliminate waste, improve quality and optimize your processes.</p>
+          <p class="launch-free">At launch: Ask your first 3 questions FREE</p>
+          <div class="launch-prices" aria-label="Planned paid access options">
+            <div class="launch-price"><b>$19.95</b><span>Day Pass · 24 hours</span></div>
+            <div class="launch-price"><b>$29.95</b><span>Professional · per month</span></div>
+          </div>
+          <a class="btn primary" href="advisor.html">Explore the New Advisor</a>
+          <p class="preview-note">Development preview: Try the interactive RACI matrix now. AI questions and purchases are not yet available.</p>
         </div>
       </div>
     </section>
