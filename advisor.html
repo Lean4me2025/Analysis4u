@@ -10,6 +10,8 @@
 .choice-heading{text-align:center;padding:24px 0 22px}.choice-heading h2{font-size:clamp(1.9rem,4vw,3.2rem);line-height:1.12;letter-spacing:-.035em}.choice-heading p{color:#475569;font-size:1.12rem}
 .pricing{gap:20px}.pricing>div{display:flex;flex-direction:column;justify-content:space-between;text-align:center;gap:10px;padding:24px 18px;border:1px solid #c4d0dc;box-shadow:0 5px 20px rgba(15,32,50,.07)}.pricing .paid-choice{background:#fff7d9;border:2px solid #e5b43a}.choice-price{font-size:2.5rem;font-weight:800;line-height:1.1;color:#0b1f35}.choice-description{font-size:1rem;color:#374151}.choice-button{display:block;width:100%;min-height:76px;border:0;border-radius:10px;padding:14px 12px;font-weight:800;font-size:clamp(1.1rem,1.8vw,1.4rem);line-height:1.2;background:#0b1f35;color:white}.choice-button:hover{background:#174a71}.paid-choice .choice-button{background:#f6b832;color:#10253b}.paid-choice .choice-button:hover{background:#e6a31b}.choice-button:disabled{opacity:.65;cursor:wait}.choice-foot{text-align:center;color:#526174;font-size:.95rem;margin:22px auto!important}.choice-status{text-align:center;font-weight:700;color:#36536e;min-height:1.3em}.quiet-actions{max-width:540px;margin:24px auto;text-align:center;font-size:.95rem}.quiet-actions details{margin:16px 0}.quiet-actions input{max-width:320px;margin-top:12px}.workspace-actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.ask-primary{font-size:1.2rem;min-height:48px;background:#f6b832;color:#0b1f35;border:0}.ask-primary:hover{background:#e6a31b}
 @media(max-width:700px){.choice-heading{padding:5px 0 15px}.advisor{padding:24px 0}.pricing{gap:12px}.pricing>div{padding:18px}.choice-price{font-size:2rem}.choice-button{min-height:64px;font-size:1.25rem}}
+
+.pareto-chart{margin-top:20px;border:1px solid #cbd5e1;border-radius:12px;background:white;padding:16px;white-space:normal}.pareto-chart h3{margin:0 0 4px}.pareto-scroll{overflow-x:auto;margin:12px 0}.pareto-scroll canvas{display:block;height:auto}.answer-table{min-width:440px;font-size:.92rem;white-space:normal}.answer-table td{text-align:right}.answer-table td:first-child{text-align:left}.answer-table th{white-space:normal}.ai-rendered{white-space:normal}.ai-rendered h4{color:#123047;margin:15px 0 4px;font-size:1.05rem}.ai-rendered p{margin:6px 0}.ai-rendered hr{border:0;border-top:1px solid #d8e3ec}.pareto-manual{margin-top:18px;border-top:1px solid #cad8e4;padding-top:14px}.pareto-manual summary{cursor:pointer;font-weight:700;color:#102c46}.pareto-manual textarea{font-family:monospace}
 </style></head><body>
 <header class="site-header"><div class="container nav-container"><div class="brand"><h1>Analysis4U</h1><p>Lean &amp; Six Sigma Improvement Associates</p></div><nav class="nav-links"><a href="index.html">Home</a><a href="services.html">Services</a><a href="contact.html">Contact</a></nav></div></header>
 <main class="advisor">
@@ -30,10 +32,10 @@
 <div id="access-box" hidden><p id="access-status" role="status" aria-live="polite"></p><div class="workspace-actions"><button id="show-choices" type="button">View access options</button><button id="toggle-raci" type="button">Open RACI matrix</button><div id="recovery-display" hidden><button type="button" id="copy-access-code">Copy private access code</button></div></div><p id="fair-use-note" class="ai-note" hidden>Paid passes include up to 30 questions per one-hour window. Save your private access code if you need to use another device.</p></div>
 <form id="ai-form"><div id="private-code" hidden><label for="ai-code">Private preview access code</label><input id="ai-code" type="password" autocomplete="off" maxlength="128" placeholder="Enter your test access code"></div><label for="ai-question">What do you want to improve?</label><textarea id="ai-question" maxlength="2000" required placeholder="For example: How do I determine the root cause of recurring defects?"></textarea>
 <div class="controls"><button class="ask-primary" id="ai-send" type="submit">Ask the Advisor</button><button type="button" id="ai-clear">New conversation</button></div><div class="quick-questions"><button type="button" data-question="Explain how to build a RACI matrix across the entire order-to-delivery value stream, with an example.">RACI matrix</button><button type="button" data-question="What are the eight wastes of Lean? Give a practical example of each.">Eight wastes of Lean</button><button type="button" data-question="How can I distinguish common-cause variation from special-cause variation in a control chart?">Control charts</button></div>
-</form>
+<button type="button" class="quick-pareto" data-question="Show me a colorful Pareto chart with an illustrative example and explain the cumulative percentage.">Pareto analysis</button></form>
 <p class="ai-note">Do not enter confidential, proprietary, identifying, or sensitive information. AI responses may contain errors; verify methods and calculations before implementation.</p>
 <p class="ai-status" id="ai-status" role="status" aria-live="polite"></p><div class="ai-transcript" id="ai-transcript" aria-label="Conversation responses" aria-live="polite"></div>
-<div class="controls"><button type="button" id="ai-copy" disabled>Copy latest answer</button><button type="button" id="ai-download" disabled>Download conversation (.txt)</button></div>
+<div class="controls"><button type="button" id="ai-copy" disabled>Copy latest answer</button><button type="button" id="ai-download" disabled>Download conversation (.txt)</button></div><details class="pareto-manual" id="pareto-manual"><summary>Create or correct a Pareto chart from your own data</summary><p class="ai-note">Enter one category and its numeric value per line. This calculation runs locally and does not use a question.</p><label for="pareto-title">Chart title</label><input id="pareto-title" value="Pareto analysis" maxlength="100"><label for="pareto-unit">Units</label><input id="pareto-unit" value="Value" maxlength="35"><label for="pareto-values">Category, value</label><textarea id="pareto-values" placeholder="Category A, 120&#10;Category B, 100&#10;Category C, 88" maxlength="4000"></textarea><button id="pareto-create" type="button" class="action">Create Pareto chart</button><p id="pareto-error" role="status"></p><div id="pareto-output"></div></details>
 </section>
 <section id="raci-panel" class="panel" hidden><h2>End-to-End RACI Matrix</h2><p>Start with the complete value stream, from the initiating event through the final customer outcome. Across the top, list all relevant functional roles, decision makers, process owners and stakeholders. Down the left, list process steps, decisions, deliverables and handoffs. Each intersection defines that role's involvement.</p>
 <div class="legend"><span>R — Responsible: performs work</span><span>A — Accountable: owns outcome</span><span>C — Consulted: provides input</span><span>I — Informed: receives updates</span><span>A/R — both</span><span>— Not assigned</span></div>
@@ -42,7 +44,7 @@
 <div class="matrix-wrap"><table id="matrix" aria-label="Editable RACI matrix"></table></div><div id="validation" role="status" aria-live="polite"></div>
 <div class="controls no-print"><button class="action" id="print">Print / Save as PDF</button><button id="csv">Download CSV</button><button id="reset">Reset example</button></div><p class="no-print">Print opens your browser's print dialog; choose Save as PDF to keep a copy. CSV opens in spreadsheet software. Assign exactly one accountable role and at least one responsible role per activity. Confirm assignments with the actual stakeholders.</p><p>Analysis4U.net | Clarity. Accountability. Performance.</p></section>
 <section id="workspace-assistance" class="no-print quiet-actions" hidden><a href="contact.html">I Need More Assistance</a></section></main><footer class="site-footer"><div class="container">© 2026 Lean &amp; Six Sigma Improvement Associates</div></footer>
-<script>
+<script src="pareto.js"></script><script>
 'use strict';
 const $=id=>document.getElementById(id);
 const example=()=>({roles:['Sales','Planning','Purchasing','Operations','Quality','Logistics'],rows:[['Receive order','A/R','C','—','I','—','—'],['Plan production','C','A/R','C','C','I','I'],['Procure materials','—','C','A/R','I','C','—'],['Manufacture','I','C','I','A/R','C','—'],['Inspect product','—','I','—','R','A','I'],['Ship product','I','I','—','C','C','A/R'],['Confirm receipt','A','—','—','I','C','R']]});
@@ -65,7 +67,7 @@ let conversation=[], pending=false, publicAccess=false, activeAccess=null, acces
 const aiStatus=$('ai-status');
 function showConversation(){
   const t=$('ai-transcript');t.replaceChildren();
-  for(const m of conversation){const el=make('div');el.className='ai-message '+m.role;el.append(make('strong',m.role==='user'?'Your question':'AI Black Belt Advisor'),make('div',m.content));t.append(el);}
+  for(const m of conversation){const el=make('div');el.className='ai-message '+m.role;el.append(make('strong',m.role==='user'?'Your question':'AI Black Belt Advisor'));const body=make('div');if(m.role==='assistant'){body.className='ai-rendered';Analysis4UPareto.appendMarkdown(body,m.content);}else body.textContent=m.content;el.append(body);if(m.chart)Analysis4UPareto.render(el,m.chart);if(m.marker&&!m.chart){const b=make('button','Open Pareto chart builder');b.type='button';b.onclick=()=>{$('pareto-manual').open=true;$('pareto-values').focus();};el.append(make('p','The chart data could not be validated. Enter or correct the values below.'),b);}t.append(el);}
   const hasAnswer=conversation.some(m=>m.role==='assistant');$('ai-copy').disabled=!hasAnswer||pending;$('ai-download').disabled=!hasAnswer||pending;
   $('ai-send').disabled=pending;$('ai-clear').disabled=pending;
 }
@@ -82,7 +84,7 @@ $('ai-form').addEventListener('submit',async e=>{
  const progress=setInterval(()=>{const elapsed=Math.floor((Date.now()-started)/1000);aiStatus.textContent=partial?'Receiving your answer…':'The advisor is working on your question ('+elapsed+' seconds)…';},3000);
  const next=[...conversation,{role:'user',content:q}];
  try{
-  const r=await fetch('/api/advisor',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({previewCode:code,messages:next,stream:true}),signal:controller.signal});
+  const r=await fetch('/api/advisor',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({previewCode:code,messages:next.map(({role,content})=>({role,content})),stream:true}),signal:controller.signal});
   if(!r.ok||!r.headers.get('content-type')?.includes('application/x-ndjson')){
    let result;try{result=await r.json();}catch{throw new Error('The advisor did not return a readable response. Please retry.');}
    if(!r.ok||typeof result.answer!=='string')throw new Error(result.error||'No answer was returned.');
@@ -90,7 +92,7 @@ $('ai-form').addEventListener('submit',async e=>{
   }else{
    const reader=r.body.getReader(),decoder=new TextDecoder();let buffer='';
    const line=raw=>{if(!raw.trim())return;const event=JSON.parse(raw);
-    if(event.type==='delta'&&typeof event.text==='string'){partial+=event.text;answerBody.textContent=partial;aiStatus.textContent='Receiving your answer…';}
+    if(event.type==='delta'&&typeof event.text==='string'){partial+=event.text;answerBody.textContent=Analysis4UPareto.extract(partial).content||'Preparing your chart and explanation…';aiStatus.textContent='Receiving your answer…';}
     if(event.type==='done'){complete=true;truncated=Boolean(event.truncated);}
     if(event.type==='error')throw new Error(event.error||'The answer was interrupted. Please retry.');
    };
@@ -99,19 +101,20 @@ $('ai-form').addEventListener('submit',async e=>{
    }finally{try{await reader.cancel();}catch{}}
   }
   if(!complete||!partial.trim())throw new Error('The answer was interrupted before completion. Please retry.');
-  conversation=[...next,{role:'assistant',content:partial.trim()}];$('ai-question').value='';
+  const parsed=Analysis4UPareto.extract(partial);if(!parsed.content&&!parsed.chart)throw new Error('No readable answer was returned.');conversation=[...next,{role:'assistant',content:parsed.content||'Pareto results',chart:parsed.chart,marker:parsed.marker}];$('ai-question').value='';
   aiStatus.textContent=truncated?'Answer received, but it reached the length limit. Ask a follow-up to continue.':'Answer received. Copy or download it, or ask a follow-up.';
  }catch(err){
   complete=false;aiStatus.textContent=(err.name==='AbortError'?'The request took too long.':err.message||'The answer was interrupted.')+(partial?' The partial answer is visible below.':'')+' Your question is retained; please retry.';
  }finally{
   clearTimeout(deadline);clearInterval(progress);pending=false;showConversation();
-  if(!complete&&partial){const label=make('div');label.className='ai-message assistant';label.append(make('strong','Incomplete answer — not finalized'),make('div',partial));$('ai-transcript').append(label);}
+  if(!complete&&partial){const label=make('div');label.className='ai-message assistant';label.append(make('strong','Incomplete answer — not finalized'),make('div',Analysis4UPareto.extract(partial).content));$('ai-transcript').append(label);}
   if(publicAccess)await refreshAccess();
  }
 });
 $('ai-clear').onclick=()=>{conversation=[];aiStatus.textContent='New conversation started.';showConversation();$('ai-question').focus()};
 $('ai-copy').onclick=async()=>{const last=conversation.filter(m=>m.role==='assistant').at(-1);if(!last)return;try{await navigator.clipboard.writeText(last.content);aiStatus.textContent='Answer copied.';}catch{aiStatus.textContent='Copy is not available; select the answer text or use Download conversation.';}};
 $('ai-download').onclick=()=>{const content='Analysis4U AI Black Belt Advisor — educational guidance\n\n'+conversation.map(m=>(m.role==='user'?'QUESTION':'ANSWER')+'\n'+m.content).join('\n\n');const url=URL.createObjectURL(new Blob([content],{type:'text/plain;charset=utf-8'}));const a=make('a');a.href=url;a.download='analysis4u-advisor-conversation.txt';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);};
+$('pareto-create').onclick=()=>{const out=$('pareto-output');out.replaceChildren();$('pareto-error').textContent='';try{const model=Analysis4UPareto.parseManual($('pareto-values').value,$('pareto-title').value,$('pareto-unit').value);Analysis4UPareto.render(out,model);}catch(e){$('pareto-error').textContent=e.message;}};
 showConversation();
 
 async function accessCall(action,more={}){
