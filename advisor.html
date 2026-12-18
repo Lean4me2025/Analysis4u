@@ -24,7 +24,7 @@
 <div class="paid-choice"><div><h3>24-Hour Access</h3><p class="choice-price">$29.00</p></div><button type="button" class="choice-button" id="buy-24h">Pay for 24-Hour Service</button></div>
 </div>
 <p class="choice-foot">Secure payment through Stripe · One-time payment · No subscription</p>
-<p id="choice-status" class="choice-status" role="status" aria-live="polite"></p>
+<p id="test-mode-notice" class="notice" role="status" hidden><strong>Stripe sandbox test — no real payment.</strong> Use only Stripe-provided test card details. Do not enter a real card number.</p><p id="choice-status" class="choice-status" role="status" aria-live="polite"></p>
 <div class="quiet-actions"><button id="refresh-access" type="button" hidden>Refresh access</button><div id="return-workspace" hidden><button type="button" id="resume-workspace">Return to my advisor</button></div><details><summary>Already paid? Recover access</summary><label for="recover-code">Private access code</label><input id="recover-code" type="password" maxlength="120" autocomplete="off"><button id="recover-access" type="button">Recover pass</button></details><a href="contact.html">I Need More Assistance</a></div>
 </section>
 <section id="ai-workspace" class="panel ai-panel no-print" aria-labelledby="ai-test-title" hidden>
@@ -166,13 +166,14 @@ function showWorkspace(){
 }
 function displayAccess(data){
  publicAccess=true;activeAccess=data;
+ $('test-mode-notice').hidden=!data.testMode;
  $('access-status').textContent=data.paid?'Active pass — expires '+new Date(data.expiresAt).toLocaleString()+'.':data.freeRemaining+' of 3 complimentary questions remaining.';
  $('recovery-display').hidden=!data.paid||!data.accessCode;
  $('fair-use-note').hidden=!data.paid;
  $('return-workspace').hidden=!data.paid&&!conversation.length;
  if(!data.paid&&data.freeRemaining===0&&workspaceOpen){$('access-status').textContent='Your complimentary questions are used. Choose a paid pass to continue.';}
 }
-function previewUnavailable(){choiceMessage('Access is not yet available in this development preview. No payment is collected.');}
+function previewUnavailable(){choiceMessage(activeAccess?.testMode?'Sandbox checkout configuration is not ready. No real payment is collected.':'Access is not yet available in this development preview. No payment is collected.');}
 function setBusy(b){accessBusy=b;for(const id of ['start-free','buy-4h','buy-24h','recover-access','refresh-access'])$(id).disabled=b;}
 async function refreshAccess(){
  if(isPrivate)return;
