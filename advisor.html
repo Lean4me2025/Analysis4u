@@ -73,14 +73,15 @@ document.querySelectorAll('[data-question]').forEach(b=>b.onclick=()=>{$('ai-que
 $('ai-form').addEventListener('submit',async e=>{
   e.preventDefault();if(pending)return;const q=$('ai-question').value.trim(),code=publicAccess?'':$('ai-code').value;
   if(!q||(!publicAccess&&!code))return;if(conversation.length>=10){aiStatus.textContent='Start a new conversation after five questions.';return;}
-  pending=true;aiStatus.textContent='The advisor is working on your question…';showConversation();
+  pending=true;aiStatus.textContent='The advisor is preparing your answer…';showConversation();
+  const controller=new AbortController();const started=Date.now();const deadline=setTimeout(()=>controller.abort(),60000);const progress=setInterval(()=>{const elapsed=Math.floor((Date.now()-started)/1000);aiStatus.textContent=elapsed<12?'The advisor is preparing your answer…':`Still working on your answer (${elapsed} seconds). Detailed implementation plans may take longer.`;},3000);
   const next=[...conversation,{role:'user',content:q}];
   try{
-    const r=await fetch('/api/advisor',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({previewCode:code,messages:next})});
-    const result=await r.json();if(!r.ok||typeof result.answer!=='string')throw new Error(result.error||'No answer was returned.');
-    conversation=[...next,{role:'assistant',content:result.answer}];$('ai-question').value='';aiStatus.textContent='Answer received. Copy or download it, or ask a follow-up.';
-  }catch(err){aiStatus.textContent=err.message||'Could not connect to the advisor. Try again later.';}
-  finally{pending=false;showConversation();if(publicAccess)await refreshAccess();}
+    const r=await fetch('/api/advisor',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({previewCode:code,messages:next}),signal:controller.signal});
+    let result;try{result=await r.json();}catch{throw new Error('The advisor did not return a readable response. Please try again.');}if(!r.ok||typeof result.answer!=='string')throw new Error(result.error||'No answer was returned.');
+    conversation=[...next,{role:'assistant',content:result.answer}];$('ai-question').value='';aiStatus.textContent=result.truncated?'Answer received, but it reached the length limit. Ask a follow-up to continue.':'Answer received. Copy or download it, or ask a follow-up.';
+  }catch(err){aiStatus.textContent=err.name==='AbortError'?'The request took too long. Your question is still here; please try again.':err.message||'Could not connect to the advisor. Try again later.';}
+  finally{clearTimeout(deadline);clearInterval(progress);pending=false;showConversation();if(publicAccess)await refreshAccess();}
 });
 $('ai-clear').onclick=()=>{conversation=[];aiStatus.textContent='New conversation started.';showConversation();$('ai-question').focus()};
 $('ai-copy').onclick=async()=>{const last=conversation.filter(m=>m.role==='assistant').at(-1);if(!last)return;try{await navigator.clipboard.writeText(last.content);aiStatus.textContent='Answer copied.';}catch{aiStatus.textContent='Copy is not available; select the answer text or use Download conversation.';}};
@@ -88,7 +89,7 @@ $('ai-download').onclick=()=>{const content='Analysis4U AI Black Belt Advisor �
 showConversation();
 
 async function accessCall(action,more={}){
- const response=await fetch('/api/access',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action,...more})});
+ const response=await fetch('/api/access',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action,...more}),signal:AbortSignal.timeout(15000)});
  const data=await response.json();if(!response.ok)throw new Error(data.error||'Access service unavailable.');return data;
 }
 const params=new URLSearchParams(location.search);

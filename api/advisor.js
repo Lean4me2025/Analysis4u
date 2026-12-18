@@ -21,12 +21,12 @@ export default {async fetch(request){
   const auth=process.env.AI_GATEWAY_API_KEY||request.headers.get('x-vercel-oidc-token')||process.env.VERCEL_OIDC_TOKEN;if(!auth)return reply(503,{error:'AI Gateway credentials are not configured for this deployment.'});
   let resv,db;
   if(!privateMode){try{const session=sessionFrom(request);if(session.newCookie)return reply(401,{error:'Initialize your access session by refreshing the advisor page.'});db=redis();resv=await reserveQuestion(db,session.id,request);if(resv.result<=0)return reply(resv.result===0?402:429,{error:resv.result===0?'Your 3 complimentary questions have been used. Choose a timed pass to continue.':resv.result===-2?'Your pass has reached its 30-questions-per-hour fair-use limit. Try again later.':'This network has reached its introductory-question limit. Please try later or choose a pass.'});}catch(e){console.error('Analysis4U access reservation failed',e?.name||'Error');return reply(503,{error:'Access tracking is temporarily unavailable.'});}}
-  let answered=false;
+  let answered=false;const started=Date.now();
   try{
     const upstream=await fetch('https://ai-gateway.vercel.sh/v1/chat/completions',{method:'POST',headers:{Authorization:'Bearer '+auth,'Content-Type':'application/json'},body:JSON.stringify({model:MODEL,messages:[{role:'system',content:SYSTEM},...messages],stream:false,max_tokens:2000,temperature:0.2}),signal:AbortSignal.timeout(40000)});
     if(!upstream.ok){console.error('Analysis4U AI Gateway HTTP status',upstream.status);return reply(502,{error:upstream.status===402?'AI Gateway credits or budget need attention.':upstream.status===401||upstream.status===403?'AI Gateway authentication or verification needs attention.':'AI service temporarily unavailable. Please try again later.'});}
     const payload=await upstream.json();const answer=payload.choices?.[0]?.message?.content;if(typeof answer!=='string'||!answer.trim())return reply(502,{error:'The AI engine returned an empty answer.'});
-    answered=true;return reply(200,{answer:answer.trim(),model:MODEL});
+    const truncated=payload.choices?.[0]?.finish_reason==='length';answered=true;console.info('Analysis4U advisor response completed',{durationMs:Date.now()-started,characters:answer.length,truncated});return reply(200,{answer:answer.trim(),model:MODEL,truncated});
   }catch(e){console.error('Analysis4U inference failed',e?.name||'Error');return reply(502,{error:'AI service temporarily unavailable. Please try again later.'});}
   finally{if(!answered&&resv?.result===1){try{await releaseQuestion(db,resv);}catch(e){console.error('Analysis4U failed to release complimentary question',e?.name||'Error');}}}
 }};
