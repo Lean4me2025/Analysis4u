@@ -1,0 +1,1 @@
+{"name":"analysis4u-advisor","version":"1.0.0","private":true,"type":"module","engines":{"node":"22.x"},"dependencies":{"stripe":"23.4.0","@upstash/redis":"1.41.1"}}

@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>AI Black Belt Advisor | Analysis4U</title><link rel="stylesheet" href="style.css">
+<style>
+.advisor{width:min(1120px,92%);margin:auto;padding:42px 0}.advisor h2,.advisor h3{color:var(--navy);margin-bottom:12px}.advisor p{margin:10px 0}.notice{border-left:4px solid var(--blue);background:#eef4f8;padding:16px;margin:20px 0}.panel{border:1px solid var(--border);border-radius:16px;padding:24px;margin:22px 0}.controls{display:flex;gap:10px;flex-wrap:wrap;align-items:end;margin:16px 0}.controls label{flex:1;min-width:180px}input,select,button{font:inherit;border:1px solid #a4b3c2;border-radius:6px;padding:8px;color:var(--navy);background:white}input{width:100%}button{cursor:pointer;font-weight:bold;padding:9px 14px}button:hover{background:#eef4f8}button.action{background:var(--navy);color:white}button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid #d69e2e;outline-offset:3px}.matrix-wrap{overflow-x:auto;margin:16px 0}table{border-collapse:collapse;width:100%;min-width:600px}th,td{border:1px solid var(--border);padding:9px;text-align:center}th{background:var(--navy);color:white}th:first-child,td:first-child{text-align:left}td[data-value="A"],td[data-value="A/R"]{background:#fce8c8}td[data-value="R"]{background:#dceafe}td[data-value="C"]{background:#d9efe2}td[data-value="I"]{background:#eceef1}td select{min-width:65px}.legend{display:flex;flex-wrap:wrap;gap:12px}.legend span{border:1px solid var(--border);border-radius:6px;padding:5px 10px}#validation{background:#eef4f8;padding:14px;margin:12px 0}#validation ul{padding-left:24px}.print-only{display:none}.remove{font-size:.8rem;padding:3px 6px;margin-left:5px}.pricing{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.pricing>div{border:1px solid var(--border);border-radius:12px;padding:16px}
+@media(max-width:700px){.pricing{grid-template-columns:1fr}.panel{padding:15px}}
+@media print{@page{size:landscape;margin:12mm}.site-header,.site-footer,.no-print,.notice,.controls,.pricing,.remove{display:none!important}.advisor{width:100%;padding:0}.panel{border:0;padding:0;margin:0}.matrix-wrap{overflow:visible}table{min-width:0;font-size:10pt}th,td{padding:5px;overflow-wrap:anywhere}th{background:white;color:black}td select{display:none}.print-only{display:inline}tr{break-inside:avoid}}
+.ai-panel{border-top:5px solid var(--gold);background:#f6f9fb}.ai-panel label{display:block;font-weight:700;margin:12px 0 5px}.ai-panel input,.ai-panel textarea{width:100%;font:inherit;border:1px solid #a4b3c2;border-radius:8px;padding:12px;background:white;color:var(--navy)}.ai-panel textarea{min-height:95px;resize:vertical}.ai-panel input[type=password]{max-width:360px}.ai-transcript{display:grid;gap:12px;margin-top:18px}.ai-message{white-space:pre-wrap;overflow-wrap:anywhere;background:white;border:1px solid var(--border);border-radius:10px;padding:14px}.ai-message.user{background:#dfedfa}.ai-message strong{display:block;color:var(--navy);margin-bottom:6px}.ai-panel button:disabled{cursor:not-allowed;opacity:.55}.ai-status{color:#36536e;min-height:1.5em}.ai-note{color:#526174;font-size:.92rem}.quick-questions{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.quick-questions button{font-size:.88rem;text-align:left}
+
+[hidden]{display:none!important}
+.choice-heading{text-align:center;padding:24px 0 22px}.choice-heading h2{font-size:clamp(1.9rem,4vw,3.2rem);line-height:1.12;letter-spacing:-.035em}.choice-heading p{color:#475569;font-size:1.12rem}
+.pricing{gap:20px}.pricing>div{display:flex;flex-direction:column;justify-content:space-between;text-align:center;gap:10px;padding:24px 18px;border:1px solid #c4d0dc;box-shadow:0 5px 20px rgba(15,32,50,.07)}.pricing .paid-choice{background:#fff7d9;border:2px solid #e5b43a}.choice-price{font-size:2.5rem;font-weight:800;line-height:1.1;color:#0b1f35}.choice-description{font-size:1rem;color:#374151}.choice-button{display:block;width:100%;min-height:76px;border:0;border-radius:10px;padding:14px 12px;font-weight:800;font-size:clamp(1.1rem,1.8vw,1.4rem);line-height:1.2;background:#0b1f35;color:white}.choice-button:hover{background:#174a71}.paid-choice .choice-button{background:#f6b832;color:#10253b}.paid-choice .choice-button:hover{background:#e6a31b}.choice-button:disabled{opacity:.65;cursor:wait}.choice-foot{text-align:center;color:#526174;font-size:.95rem;margin:22px auto!important}.choice-status{text-align:center;font-weight:700;color:#36536e;min-height:1.3em}.quiet-actions{max-width:540px;margin:24px auto;text-align:center;font-size:.95rem}.quiet-actions details{margin:16px 0}.quiet-actions input{max-width:320px;margin-top:12px}.workspace-actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.ask-primary{font-size:1.2rem;min-height:48px;background:#f6b832;color:#0b1f35;border:0}.ask-primary:hover{background:#e6a31b}
+@media(max-width:700px){.choice-heading{padding:5px 0 15px}.advisor{padding:24px 0}.pricing{gap:12px}.pricing>div{padding:18px}.choice-price{font-size:2rem}.choice-button{min-height:64px;font-size:1.25rem}}
+
+.pareto-chart{margin-top:20px;border:1px solid #cbd5e1;border-radius:12px;background:white;padding:16px;white-space:normal}.pareto-chart h3{margin:0 0 4px}.pareto-scroll{overflow-x:auto;margin:12px 0}.pareto-scroll canvas{display:block;height:auto}.answer-table{min-width:440px;font-size:.92rem;white-space:normal}.answer-table td{text-align:right}.answer-table td:first-child{text-align:left}.answer-table th{white-space:normal}.ai-rendered{white-space:normal}.ai-rendered h4{color:#123047;margin:15px 0 4px;font-size:1.05rem}.ai-rendered p{margin:6px 0}.ai-rendered hr{border:0;border-top:1px solid #d8e3ec}.pareto-manual{margin-top:18px;border-top:1px solid #cad8e4;padding-top:14px}.pareto-manual summary{cursor:pointer;font-weight:700;color:#102c46}.pareto-manual textarea{font-family:monospace}
+.stat-chart ul{padding-left:22px;margin:12px 0;color:#334155}.stat-chart li{margin:6px 0}.stat-chart .answer-table th:first-child,.stat-chart .answer-table td:first-child{text-align:left}.stat-chart .answer-table th:last-child,.stat-chart .answer-table td:last-child{text-align:left}.stat-chart button{margin:5px 5px 8px 0}.stats-inputs{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-bottom:10px}.stat-chart .pareto-scroll{background:#fff}
+/* Paid access is independent of transient question and clipboard status messages. */
+.pass-bar{width:min(1120px,92%);margin:12px auto 0;padding:12px 16px;border:1px solid #86b899;border-left:5px solid #2f855a;border-radius:10px;background:#effaf2;color:#163b2b;display:flex;align-items:center;justify-content:space-between;gap:10px 20px;flex-wrap:wrap}
+.pass-bar[data-state="ending"]{border-color:#d69e2e;background:#fff7df;color:#62430c}
+.pass-bar[data-state="expired"]{border-color:#bd6060;background:#fff1f1;color:#792727}
+.pass-bar-label{display:block;font-size:.83rem;font-weight:700}
+.pass-time{font-size:1.55rem;font-weight:800;font-variant-numeric:tabular-nums;line-height:1.15;white-space:nowrap}
+.pass-expiry strong{display:block;font-size:1rem;line-height:1.35}
+.pass-bar button{flex-shrink:0;font-size:.88rem}
+@media(max-width:700px){.pass-bar{padding:8px 12px;margin-top:8px;gap:6px 12px}.pass-time{font-size:1.3rem}.pass-expiry strong{font-size:.88rem}.pass-bar-label{font-size:.75rem}.site-header{padding:10px 0}}
+</style><script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments);};</script>
+<script defer src="/_vercel/insights/script.js"></script>
+</head><body>
+<header class="site-header"><div class="container nav-container"><div class="brand"><h1>Analysis4U</h1><p>Lean &amp; Six Sigma Improvement Associates</p></div><nav class="nav-links"><a href="index.html">Home</a><a href="services.html">Services</a><a href="contact.html">Contact</a></nav></div>
+<div id="pass-bar" class="pass-bar no-print" hidden aria-label="Paid access details">
+ <div><span id="pass-state" class="pass-bar-label" role="status">Access activated</span><span id="pass-countdown" class="pass-time" role="timer" aria-live="off">00:00:00</span><span class="pass-bar-label">Time remaining</span></div>
+ <div class="pass-expiry"><span id="pass-expiry-label" class="pass-bar-label">Access ends (local time)</span><strong><time id="pass-expiry"></time></strong><span class="pass-bar-label">One-time payment · No automatic renewal</span></div>
+ <button id="pass-options" type="button" hidden>View access options</button>
+</div></header>
+<main class="advisor">
+<section id="choices" class="no-print">
+<div class="choice-heading"><h2>Your AI Lean Six Sigma Black Belt Advisor</h2><p>Choose your access and get practical answers.</p></div>
+<div class="pricing" aria-label="Choose your access">
+<div><div><h3>Try the Advisor</h3><p class="choice-price">FREE</p><p class="choice-description">3 complimentary questions</p></div><button type="button" class="choice-button" id="start-free">Start Free</button></div>
+<div class="paid-choice"><div><h3>4-Hour Access</h3><p class="choice-price">$19.99</p></div><button type="button" class="choice-button" id="buy-4h">Pay for 4-Hour Service</button></div>
+<div class="paid-choice"><div><h3>24-Hour Access</h3><p class="choice-price">$29.00</p></div><button type="button" class="choice-button" id="buy-24h">Pay for 24-Hour Service</button></div>
+</div>
+<p class="choice-foot">Secure payment through Stripe · One-time payment · No subscription</p>
+<p id="test-mode-notice" class="notice" role="status" hidden><strong>Stripe sandbox test — no real payment.</strong> Use only Stripe-provided test card details. Do not enter a real card number.</p><p id="choice-status" class="choice-status" role="status" aria-live="polite"></p>
+<div class="quiet-actions"><button id="refresh-access" type="button" hidden>Refresh access</button><div id="return-workspace" hidden><button type="button" id="resume-workspace">Return to my advisor</button></div><details><summary>Already paid? Recover access</summary><label for="recover-code">Private access code</label><input id="recover-code" type="password" maxlength="120" autocomplete="off"><button id="recover-access" type="button">Recover pass</button></details><a href="contact.html">I Need More Assistance</a></div>
+</section>
+<section id="ai-workspace" class="panel ai-panel no-print" aria-labelledby="ai-test-title" hidden>
+<h2 id="ai-test-title">Ask the AI Black Belt Advisor</h2>
+<p>Ask a process improvement question. Get practical steps and examples you can take back to work.</p>
+<div id="access-box" hidden><p id="access-status" role="status" aria-live="polite"></p><div class="workspace-actions"><button id="show-choices" type="button">View access options</button><button id="toggle-raci" type="button">Open RACI matrix</button><div id="recovery-display" hidden><button type="button" id="copy-access-code">Copy private access code</button></div></div><p id="fair-use-note" class="ai-note" hidden>Paid passes include up to 30 questions per one-hour window. Save your private access code if you need to use another device.</p></div>
+<form id="ai-form"><div id="private-code" hidden><label for="ai-code">Private preview access code</label><input id="ai-code" type="password" autocomplete="off" maxlength="128" placeholder="Enter your test access code"></div><label for="ai-question">What do you want to improve?</label><textarea id="ai-question" maxlength="2000" required placeholder="For example: How do I determine the root cause of recurring defects?"></textarea>
+<div class="controls"><button class="ask-primary" id="ai-send" type="submit">Ask the Advisor</button><button type="button" id="ai-clear">New conversation</button></div><div class="quick-questions"><button type="button" data-question="Explain how to build a RACI matrix across the entire order-to-delivery value stream, with an example.">RACI matrix</button><button type="button" data-question="What are the eight wastes of Lean? Give a practical example of each.">Eight wastes of Lean</button><button type="button" data-question="How can I distinguish common-cause variation from special-cause variation in a control chart?">Control charts</button></div>
+<div class="quick-questions"><button type="button" data-question="Show me a colorful Pareto chart with an illustrative example and explain the cumulative percentage.">Pareto analysis</button><button type="button" data-question="Explain one-way ANOVA and use an illustrative dataset of three groups to demonstrate an actual statistical test and chart.">ANOVA</button><button type="button" data-question="Show an illustrative process capability analysis using time-ordered individual measurements. Calculate I-MR limits, Cp, Cpk, Pp and Ppk using distinct specification limits.">Process capability &amp; SPC</button><button type="button" data-question="Explain simple linear regression with an illustrative dataset, calculated regression and scatter plot.">Regression</button></div></form>
+<p class="ai-note">Do not enter confidential, proprietary, identifying, or sensitive information. AI responses may contain errors; verify methods and calculations before implementation.</p>
+<p class="ai-status" id="ai-status" role="status" aria-live="polite"></p><div class="ai-transcript" id="ai-transcript" aria-label="Conversation responses" aria-live="polite"></div>
+<div class="controls"><button type="button" id="ai-copy" disabled>Copy latest answer</button><button type="button" id="ai-download" disabled>Download conversation (.txt)</button></div><details class="pareto-manual" id="pareto-manual"><summary>Create or correct a Pareto chart from your own data</summary><p class="ai-note">Enter one category and its numeric value per line. This calculation runs locally and does not use a question.</p><label for="pareto-title">Chart title</label><input id="pareto-title" value="Pareto analysis" maxlength="100"><label for="pareto-unit">Units</label><input id="pareto-unit" value="Value" maxlength="35"><label for="pareto-values">Category, value</label><textarea id="pareto-values" placeholder="Category A, 120&#10;Category B, 100&#10;Category C, 88" maxlength="4000"></textarea><button id="pareto-create" type="button" class="action">Create Pareto chart</button><p id="pareto-error" role="status"></p><div id="pareto-output"></div></details>
+<details class="pareto-manual" id="stats-manual"><summary>Statistical calculator — enter your own data</summary><p class="ai-note">Calculations and charts run on this device without using an AI question. Use non-sensitive test data.</p>
+<label for="stats-method">Method</label><select id="stats-method"><option value="anova">One-way ANOVA</option><option value="welch_t">Two independent samples (Welch t-test)</option><option value="one_sample_t">One-sample t-test</option><option value="paired_t">Paired t-test</option><option value="regression">Simple linear regression</option><option value="imr">Individuals / moving-range control charts</option><option value="capability">Process capability (individual observations)</option></select>
+<div class="stats-inputs"><div><label for="stats-title">Title (optional)</label><input id="stats-title" maxlength="100"></div><div><label for="stats-unit">Measurement unit (optional)</label><input id="stats-unit" maxlength="35"></div><div id="stats-alpha-field"><label for="stats-alpha">Significance level</label><input id="stats-alpha" type="number" min="0.001" max="0.49" step="0.001" value="0.05"></div></div>
+<p id="stats-help" class="ai-note"></p><label for="stats-values">Observations</label><textarea id="stats-values" maxlength="12000" rows="5"></textarea>
+<div class="stats-inputs" id="stats-specs" hidden><div><label for="stats-lsl">Lower specification (LSL)</label><input id="stats-lsl" type="number" step="any"></div><div><label for="stats-usl">Upper specification (USL)</label><input id="stats-usl" type="number" step="any"></div></div><div id="stats-target-field" hidden><label for="stats-target">Comparison mean</label><input id="stats-target" type="number" step="any"></div>
+<button id="stats-create" type="button" class="action">Calculate and chart</button><p id="stats-error" role="status"></p><div id="stats-output"></div></details>
+</section>
+<section id="raci-panel" class="panel" hidden><h2>End-to-End RACI Matrix</h2><p>Start with the complete value stream, from the initiating event through the final customer outcome. Across the top, list all relevant functional roles, decision makers, process owners and stakeholders. Down the left, list process steps, decisions, deliverables and handoffs. Each intersection defines that role's involvement.</p>
+<div class="legend"><span>R — Responsible: performs work</span><span>A — Accountable: owns outcome</span><span>C — Consulted: provides input</span><span>I — Informed: receives updates</span><span>A/R — both</span><span>— Not assigned</span></div>
+<div class="controls no-print"><label>Value stream / project name<input id="project" maxlength="100" value="Order-to-delivery example"></label><button id="rename">Apply name</button></div><h3 id="report-title">Order-to-delivery example</h3>
+<div class="controls no-print"><label>New stakeholder / functional role<input id="role" maxlength="60" placeholder="e.g. Customer service"></label><button id="add-role">Add role</button><label>New process activity<input id="activity" maxlength="100" placeholder="e.g. Confirm delivery"></label><button id="add-activity">Add activity</button></div>
+<div class="matrix-wrap"><table id="matrix" aria-label="Editable RACI matrix"></table></div><div id="validation" role="status" aria-live="polite"></div>
+<div class="controls no-print"><button class="action" id="print">Print / Save as PDF</button><button id="csv">Download CSV</button><button id="reset">Reset example</button></div><p class="no-print">Print opens your browser's print dialog; choose Save as PDF to keep a copy. CSV opens in spreadsheet software. Assign exactly one accountable role and at least one responsible role per activity. Confirm assignments with the actual stakeholders.</p><p>Analysis4U.net | Clarity. Accountability. Performance.</p></section>
+<section id="workspace-assistance" class="no-print quiet-actions" hidden><a href="contact.html">I Need More Assistance</a></section></main><footer class="site-footer"><div class="container">© 2026 Lean &amp; Six Sigma Improvement Associates</div></footer>
+<script src="pareto.js"></script><script src="statistics.js"></script><script>
+'use strict';
+const $=id=>document.getElementById(id);
+const example=()=>({roles:['Sales','Planning','Purchasing','Operations','Quality','Logistics'],rows:[['Receive order','A/R','C','—','I','—','—'],['Plan production','C','A/R','C','C','I','I'],['Procure materials','—','C','A/R','I','C','—'],['Manufacture','I','C','I','A/R','C','—'],['Inspect product','—','I','—','R','A','I'],['Ship product','I','I','—','C','C','A/R'],['Confirm receipt','A','—','—','I','C','R']]});
+let data=example(),name='Order-to-delivery example';const values=['—','R','A','C','I','A/R'];
+function make(tag,txt){const e=document.createElement(tag);if(txt!==undefined)e.textContent=txt;return e}
+function render(){const table=$('matrix');table.replaceChildren();const head=make('thead'),tr=make('tr');tr.append(make('th','Process activity'));data.roles.forEach((role,i)=>{const th=make('th',role);const b=make('button','×');b.className='remove no-print';b.setAttribute('aria-label','Remove role '+role);b.onclick=()=>{if(data.roles.length>1&&confirm('Remove '+role+'?')){data.roles.splice(i,1);data.rows.forEach(r=>r.splice(i+1,1));render()}};th.append(b);tr.append(th)});head.append(tr);table.append(head);const body=make('tbody');data.rows.forEach((row,i)=>{const tr=make('tr'),label=make('td',row[0]),b=make('button','×');b.className='remove no-print';b.setAttribute('aria-label','Remove activity '+row[0]);b.onclick=()=>{if(data.rows.length>1&&confirm('Remove '+row[0]+'?')){data.rows.splice(i,1);render()}};label.append(b);tr.append(label);row.slice(1).forEach((v,j)=>{const td=make('td'),sel=make('select'),print=make('span',v);print.className='print-only';sel.setAttribute('aria-label',row[0]+' / '+data.roles[j]);values.forEach(x=>{const o=make('option',x);o.value=x;sel.append(o)});sel.value=v;td.dataset.value=v;sel.onchange=()=>{row[j+1]=sel.value;td.dataset.value=sel.value;print.textContent=sel.value;validate()};td.append(sel,print);tr.append(td)});body.append(tr)});table.append(body);$('report-title').textContent=name;validate()}
+function validate(){const issues=[];data.rows.forEach(r=>{const a=r.slice(1).filter(v=>v==='A'||v==='A/R').length,resp=r.slice(1).filter(v=>v==='R'||v==='A/R').length;if(a!==1)issues.push(r[0]+': '+a+' accountable roles (expected 1).');if(!resp)issues.push(r[0]+': no responsible role.')});const box=$('validation');box.replaceChildren(make('strong',issues.length?issues.length+' assignment issue(s)':'Assignment checks passed'));if(issues.length){const ul=make('ul');issues.forEach(x=>ul.append(make('li',x)));box.append(ul)}else box.append(make('p','Each activity has one accountable role and at least one responsible role. Verify handoffs and stakeholder coverage before approval.'))}
+function add(id,items,fn,max){const input=$(id),v=input.value.trim();if(!v)return;if(items.length>=max){alert('Preview limit reached: '+max);return}if(items.some(x=>x.toLowerCase()===v.toLowerCase())){alert('That entry already exists.');return}fn(v);input.value='';render()}
+$('add-role').onclick=()=>add('role',data.roles,v=>{data.roles.push(v);data.rows.forEach(r=>r.push('—'))},12);
+$('add-activity').onclick=()=>add('activity',data.rows.map(r=>r[0]),v=>data.rows.push([v,...data.roles.map(()=> '—')]),30);
+$('rename').onclick=()=>{name=$('project').value.trim()||'Untitled value stream';$('report-title').textContent=name};
+$('print').onclick=()=>window.print();
+$('reset').onclick=()=>{if(confirm('Discard edits and restore example?')){data=example();name='Order-to-delivery example';$('project').value=name;render()}};
+function cell(v){v=String(v);if(/^[\s]*[=+\-@\t\r]/.test(v))v="'"+v;return '"'+v.replace(/"/g,'""')+'"'}
+$('csv').onclick=()=>{const rows=[['Analysis4U RACI',name],['Process activity',...data.roles],...data.rows];const url=URL.createObjectURL(new Blob(['\ufeff'+rows.map(r=>r.map(cell).join(',')).join('\r\n')],{type:'text/csv;charset=utf-8'}));const a=make('a');a.href=url;a.download='analysis4u-raci.csv';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000)};
+render();
+
+// Private AI preview: the server, not the browser, protects inference access.
+let conversation=[], pending=false, publicAccess=false, activeAccess=null, accessBusy=false;
+let complimentarySelected=false, passDeadline=0, serverClock=null, passEnded=false, passEndLabel='';
+const aiStatus=$('ai-status');
+function parseAdvisor(raw,compute=true){const stat=Analysis4UStats.extract(raw,compute),p=Analysis4UPareto.extract(stat.content);return {...p,stats:stat.models,statErrors:stat.errors,statMarker:stat.marker};}
+const answerText=m=>[m.content,...(m.stats||[]).map(Analysis4UStats.report)].filter(Boolean).join('\n\n');
+function showConversation(){
+  const t=$('ai-transcript');t.replaceChildren();
+  for(const m of conversation){const el=make('div');el.className='ai-message '+m.role;el.append(make('strong',m.role==='user'?'Your question':'AI Black Belt Advisor'));if(m.role==='assistant'){for(const stat of m.stats||[])Analysis4UStats.render(el,stat);if(m.statErrors?.length){const b=make('button','Open statistical calculator');b.type='button';b.onclick=()=>{$('stats-manual').open=true;$('stats-values').focus();};el.append(make('p','Statistical inputs need correction: '+m.statErrors.join(' ')),b);}}const body=make('div');if(m.role==='assistant'){body.className='ai-rendered';Analysis4UPareto.appendMarkdown(body,m.content);}else body.textContent=m.content;el.append(body);if(m.chart)Analysis4UPareto.render(el,m.chart);if(m.marker&&!m.chart){const b=make('button','Open Pareto chart builder');b.type='button';b.onclick=()=>{$('pareto-manual').open=true;$('pareto-values').focus();};el.append(make('p','The chart data could not be validated. Enter or correct the values below.'),b);}t.append(el);}
+  const hasAnswer=conversation.some(m=>m.role==='assistant');$('ai-copy').disabled=!hasAnswer||pending;$('ai-download').disabled=!hasAnswer||pending;
+  updateAskAvailability();$('ai-clear').disabled=pending;
+}
+document.querySelectorAll('[data-question]').forEach(b=>b.onclick=()=>{$('ai-question').value=b.dataset.question;$('ai-question').focus()});
+$('ai-form').addEventListener('submit',async e=>{
+ e.preventDefault();if(pending)return;renderPassTimer();if(publicAccess&&!canAsk()){aiStatus.textContent='Paid access has ended or no complimentary questions remain. Choose your access to continue.';return;}
+ const q=$('ai-question').value.trim(),code=publicAccess?'':$('ai-code').value;
+ if(!q||(!publicAccess&&!code))return;if(conversation.length>=10){aiStatus.textContent='Start a new conversation after five questions.';return;}
+ pending=true;aiStatus.textContent='Question received. Preparing your answer…';showConversation();
+ const questionEl=make('div');questionEl.className='ai-message user';questionEl.append(make('strong','Your question'),make('div',q));$('ai-transcript').append(questionEl);
+ const answerEl=make('div');answerEl.className='ai-message assistant';const answerBody=make('div','Waiting for advisor…');answerEl.append(make('strong','AI Black Belt Advisor'),answerBody);$('ai-transcript').append(answerEl);
+ const controller=new AbortController(),started=Date.now();let partial='',complete=false,truncated=false;
+ const deadline=setTimeout(()=>controller.abort(),60000);
+ const progress=setInterval(()=>{const elapsed=Math.floor((Date.now()-started)/1000);aiStatus.textContent=partial?'Receiving your answer…':'The advisor is working on your question ('+elapsed+' seconds)…';},3000);
+ const next=[...conversation,{role:'user',content:q}];
+ try{
+  const r=await fetch('/api/advisor',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({previewCode:code,accessType:publicAccess?(complimentarySelected?'complimentary':'paid'):undefined,messages:next.map(m=>({role:m.role,content:m.role==='assistant'?answerText(m).slice(0,14000):m.content})),stream:true}),signal:controller.signal});
+  if(!r.ok||!r.headers.get('content-type')?.includes('application/x-ndjson')){
+   let result;try{result=await r.json();}catch{throw new Error('The advisor did not return a readable response. Please retry.');}
+   if(!r.ok||typeof result.answer!=='string')throw new Error(result.error||'No answer was returned.');
+   partial=result.answer;complete=true;truncated=Boolean(result.truncated);
+  }else{
+   const reader=r.body.getReader(),decoder=new TextDecoder();let buffer='';
+   const line=raw=>{if(!raw.trim())return;const event=JSON.parse(raw);
+    if(event.type==='delta'&&typeof event.text==='string'){partial+=event.text;answerBody.textContent=parseAdvisor(partial,false).content||'Preparing your calculations, chart and explanation…';aiStatus.textContent='Receiving your answer…';}
+    if(event.type==='done'){complete=true;truncated=Boolean(event.truncated);}
+    if(event.type==='error')throw new Error(event.error||'The answer was interrupted. Please retry.');
+   };
+   try{
+    while(!complete){const {done,value}=await reader.read();buffer+=decoder.decode(value,{stream:!done});const lines=buffer.split('\n');buffer=lines.pop()||'';for(const raw of lines)line(raw);if(done){if(buffer.trim())line(buffer);break;}}
+   }finally{try{await reader.cancel();}catch{}}
+  }
+  if(!complete||!partial.trim())throw new Error('The answer was interrupted before completion. Please retry.');
+  const parsed=parseAdvisor(partial);if(!parsed.content&&!parsed.chart&&!parsed.stats.length)throw new Error('No readable answer was returned.');conversation=[...next,{role:'assistant',content:parsed.content||'Calculated results',chart:parsed.chart,marker:parsed.marker,stats:parsed.stats,statErrors:parsed.statErrors}];$('ai-question').value='';
+  aiStatus.textContent=truncated?'Answer received, but it reached the length limit. Ask a follow-up to continue.':'Answer received. Copy or download it, or ask a follow-up.';
+ }catch(err){
+  complete=false;aiStatus.textContent=(err.name==='AbortError'?'The request took too long.':err.message||'The answer was interrupted.')+(partial?' The partial answer is visible below.':'')+' Your question is retained; please retry.';
+ }finally{
+  clearTimeout(deadline);clearInterval(progress);pending=false;showConversation();
+  if(!complete&&partial){const label=make('div');label.className='ai-message assistant';label.append(make('strong','Incomplete answer — not finalized'),make('div',parseAdvisor(partial,false).content));$('ai-transcript').append(label);}
+  if(publicAccess)await refreshAccess();
+ }
+});
+$('ai-clear').onclick=()=>{conversation=[];aiStatus.textContent='New conversation started.';showConversation();$('ai-question').focus()};
+$('ai-copy').onclick=async()=>{const last=conversation.filter(m=>m.role==='assistant').at(-1);if(!last)return;try{await navigator.clipboard.writeText(answerText(last));aiStatus.textContent='Answer copied.';}catch{aiStatus.textContent='Copy is not available; select the answer text or use Download conversation.';}};
+$('ai-download').onclick=()=>{const content='Analysis4U AI Black Belt Advisor — educational guidance\n\n'+conversation.map(m=>(m.role==='user'?'QUESTION':'ANSWER')+'\n'+answerText(m)).join('\n\n');const url=URL.createObjectURL(new Blob([content],{type:'text/plain;charset=utf-8'}));const a=make('a');a.href=url;a.download='analysis4u-advisor-conversation.txt';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);};
+$('pareto-create').onclick=()=>{const out=$('pareto-output');out.replaceChildren();$('pareto-error').textContent='';try{const model=Analysis4UPareto.parseManual($('pareto-values').value,$('pareto-title').value,$('pareto-unit').value);Analysis4UPareto.render(out,model);}catch(e){$('pareto-error').textContent=e.message;}};
+const methods={
+ anova:['Enter each group on a separate line: Group: comma-separated measurements','Morning: 5, 6, 7, 5, 6\nAfternoon: 4, 5, 4, 3, 4\nNight: 7, 8, 9, 7, 8'],
+ welch_t:['Enter exactly two independent groups, one per line: Group: comma-separated measurements','Before: 5, 6, 7, 5, 6\nAfter: 4, 5, 4, 3, 4'],
+ one_sample_t:['Enter comma-separated observations and the comparison mean.','10.1, 10.2, 9.9, 10.4, 10.1'],
+ paired_t:['Enter two lines of matched observations, before then after.','Before: 12, 13, 10, 11, 14\nAfter: 10, 12, 8, 10, 11'],
+ regression:['Enter one numeric x, y pair per line.','1, 3\n2, 5\n3, 6\n4, 9\n5, 11'],
+ imr:['Enter measurements in chronological order, separated by commas.','10.1, 10.2, 9.9, 10.4, 10.1, 10.0, 10.2, 9.8, 10.1, 10.0'],
+ capability:['Enter time-ordered individual measurements, then provide actual specification limits.','10.1, 10.2, 9.9, 10.4, 10.1, 10.0, 10.2, 9.8, 10.1, 10.0']
+};
+function methodHelp(){const method=$('stats-method').value; $('stats-help').textContent=methods[method][0];$('stats-values').placeholder=methods[method][1];$('stats-specs').hidden=method!=='capability';$('stats-alpha-field').hidden=['imr','capability'].includes(method);$('stats-target-field').hidden=method!=='one_sample_t';$('stats-error').textContent='';}
+$('stats-method').onchange=methodHelp;methodHelp();
+const numericList=raw=>{const vals=raw.trim().split(/[\s,;]+/);if(!raw.trim()||vals.some(v=>!v||!Number.isFinite(Number(v))))throw Error('Enter valid numbers, separated by commas or spaces.');return vals.map(Number);};
+const requiredNumber=id=>{const raw=$(id).value.trim();if(!raw||!Number.isFinite(Number(raw)))throw Error('Enter the required numeric value.');return Number(raw);};
+$('stats-create').onclick=()=>{const out=$('stats-output');out.replaceChildren();$('stats-error').textContent='';try{const method=$('stats-method').value,raw=$('stats-values').value,lines=raw.split(/\r?\n/).filter(l=>l.trim()),s={method,title:$('stats-title').value,unit:$('stats-unit').value,illustrative:false,manual:true};if(!['imr','capability'].includes(method))s.alpha=requiredNumber('stats-alpha');
+ if(['anova','welch_t','paired_t'].includes(method)){const groups=lines.map(l=>{const i=l.indexOf(':');if(i<1)throw Error('Each group needs a name followed by a colon and values.');return {label:l.slice(0,i).trim(),values:numericList(l.slice(i+1))};});if(method==='paired_t'){if(groups.length!==2)throw Error('Enter exactly two lines, before then after.');s.before=groups[0].values;s.after=groups[1].values;}else s.groups=groups;}
+ else if(method==='regression')s.points=lines.map(numericList);
+ else{s.values=numericList(raw);if(method==='one_sample_t')s.target=requiredNumber('stats-target');if(method==='capability'){s.lsl=requiredNumber('stats-lsl');s.usl=requiredNumber('stats-usl');if(s.lsl>=s.usl)throw Error('Upper specification must exceed lower specification.');}}
+ Analysis4UStats.render(out,Analysis4UStats.calculate(s));}catch(e){$('stats-error').textContent=e.message;}};
+showConversation();
+
+async function accessCall(action,more={}){
+ const response=await fetch('/api/access',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action,...more}),signal:AbortSignal.timeout(15000)});
+ const data=await response.json();if(!response.ok)throw new Error(data.error||'Access service unavailable.');return data;
+}
+const params=new URLSearchParams(location.search);
+const isPrivate=params.get('preview')==='1';
+let workspaceOpen=false;
+function choiceMessage(message){$('choice-status').textContent=message;}
+function showChoices(){
+ workspaceOpen=false;$('choices').hidden=false;$('ai-workspace').hidden=true;$('raci-panel').hidden=true;$('workspace-assistance').hidden=true;
+ $('return-workspace').hidden=!activeAccess?.paid&&!conversation.length;
+ $('toggle-raci').textContent='Open RACI matrix';
+}
+function showWorkspace(){
+ workspaceOpen=true;$('choices').hidden=true;$('ai-workspace').hidden=false;$('workspace-assistance').hidden=false;
+ $('private-code').hidden=!isPrivate;$('ai-code').required=isPrivate;
+ $('access-box').hidden=false;
+ $('show-choices').hidden=isPrivate;
+ if(isPrivate){$('access-status').textContent='Private technical preview';$('raci-panel').hidden=false;$('toggle-raci').textContent='Hide RACI matrix';}
+}
+function estimatedServerNow(){
+ if(!serverClock)return Date.now();
+ return serverClock.now+Math.max(0,performance.now()-serverClock.monotonic,Date.now()-serverClock.wall);
+}
+function canAsk(){
+ if(!publicAccess)return true;
+ return Boolean((activeAccess?.paid&&!passEnded&&passDeadline>estimatedServerNow())||
+  (complimentarySelected&&activeAccess?.freeRemaining>0));
+}
+function updateAskAvailability(){$('ai-send').disabled=pending||!canAsk();}
+function renderPassTimer(){
+ if(!publicAccess||!passDeadline)return;
+ const remaining=Math.max(0,passDeadline-estimatedServerNow());
+ const expired=passEnded||remaining<=0;
+ if(expired&&!passEnded){
+  passEnded=true;passEndLabel='Access ended';complimentarySelected=false;
+  $('access-status').textContent='Your paid access has expired. Choose a new pass or start any remaining complimentary questions.';
+  $('recovery-display').hidden=true;$('fair-use-note').hidden=true;
+  if(!workspaceOpen)choiceMessage('Your paid pass has expired. Choose how to continue.');
+  refreshAccess(); // Reconcile with the authoritative server without restarting the timer.
+ }
+ const seconds=expired?0:Math.ceil(remaining/1000);
+ const parts=[Math.floor(seconds/3600),Math.floor(seconds%3600/60),seconds%60];
+ $('pass-countdown').textContent=parts.map(n=>String(n).padStart(2,'0')).join(':');
+ const state=expired?'expired':remaining<=300000?'ending':'active';
+ $('pass-bar').dataset.state=state;
+ const label=(expired?(passEndLabel||'Access ended'):remaining<=300000?'Access ending soon':'Access activated')+(activeAccess?.testMode?' · Sandbox test':'');
+ if($('pass-state').textContent!==label)$('pass-state').textContent=label;
+ $('pass-expiry-label').textContent=expired?'Access ended (local time)':'Access ends (local time)';
+ $('pass-options').hidden=!expired;
+ updateAskAvailability();
+}
+function displayAccess(data){
+ publicAccess=true;activeAccess=data;
+ serverClock={now:Number(data.serverNow)||Date.now(),monotonic:performance.now(),wall:Date.now()};
+ $('test-mode-notice').hidden=!data.testMode;
+ if(data.paid&&Number(data.expiresAt)>0){
+  passDeadline=Number(data.expiresAt);passEnded=false;passEndLabel='';complimentarySelected=false;
+ }else if(Number(data.expiredAt)>0){
+  passDeadline=Number(data.expiredAt);passEnded=true;passEndLabel='Access ended';
+ }else if(passDeadline){
+  // Server revoked or removed the previous grant before its original expiration.
+  passDeadline=Math.min(passDeadline,estimatedServerNow());passEnded=true;passEndLabel='Access ended';
+ }
+ if(passDeadline){
+  const expiry=new Date(passDeadline);$('pass-expiry').dateTime=expiry.toISOString();
+  $('pass-expiry').textContent=expiry.toLocaleString(undefined,{year:'numeric',month:'short',day:'numeric',hour:'numeric',minute:'2-digit',second:'2-digit',timeZoneName:'short'});
+  $('pass-bar').hidden=false;
+ }
+ $('access-status').textContent=data.paid?'Paid access is active.':complimentarySelected?data.freeRemaining+' of 3 complimentary questions remaining.':passEnded?'Paid access has ended. Choose an access option to continue.':data.freeRemaining+' of 3 complimentary questions remaining.';
+ $('recovery-display').hidden=!data.paid||!data.accessCode;
+ $('fair-use-note').hidden=!data.paid;
+ $('return-workspace').hidden=!data.paid&&!conversation.length;
+ if(!data.paid&&data.freeRemaining===0&&workspaceOpen)$('access-status').textContent='Your complimentary questions are used. Choose a paid pass to continue.';
+ renderPassTimer();updateAskAvailability();
+}
+$('pass-options').onclick=showChoices;
+setInterval(renderPassTimer,1000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&publicAccess){renderPassTimer();refreshAccess();}});
+window.addEventListener('pageshow',e=>{if(e.persisted&&publicAccess){renderPassTimer();refreshAccess();}});
+function previewUnavailable(){choiceMessage(activeAccess?.testMode?'Sandbox checkout configuration is not ready. No real payment is collected.':'Access is not yet available in this development preview. No payment is collected.');}
+function setBusy(b){accessBusy=b;for(const id of ['start-free','buy-4h','buy-24h','recover-access','refresh-access'])$(id).disabled=b;}
+async function refreshAccess(){
+ if(isPrivate)return;
+ try{const d=await accessCall('status');displayAccess(d);return d;}
+ catch(err){if(workspaceOpen)$('access-status').textContent='Unable to refresh access. Please try again.';else previewUnavailable();return null;}
+}
+async function startFree(){
+ if(accessBusy)return;setBusy(true);choiceMessage('Opening your advisor…');
+ try{const d=await accessCall('status');displayAccess(d);if(d.paid||d.freeRemaining>0){complimentarySelected=!d.paid; if(complimentarySelected)$('access-status').textContent=d.freeRemaining+' of 3 complimentary questions remaining.';updateAskAvailability();showWorkspace();choiceMessage('');$('ai-question').focus();}else choiceMessage('Your 3 free questions have been used. Choose a paid pass to continue.');}
+ catch{previewUnavailable();}finally{setBusy(false);}
+}
+async function buyPass(plan){
+ if(accessBusy)return;setBusy(true);choiceMessage('Opening secure payment…');
+ try{
+  const current=await accessCall('status');displayAccess(current);
+  if(current.paid){showWorkspace();choiceMessage('');return;}
+  if(!current.checkoutAvailable){previewUnavailable();return;}
+  const data=await accessCall('checkout',{plan});const u=new URL(data.url);
+  if(u.protocol!=='https:'||u.hostname!=='checkout.stripe.com')throw new Error('Checkout returned an unexpected address.');
+  location.assign(u.href);
+ }catch(err){choiceMessage(activeAccess?.checkoutAvailable?(err.message||'Unable to open checkout. Please try again.'): 'Access is not yet available in this development preview. No payment is collected.');}finally{setBusy(false);}
+}
+$('start-free').onclick=startFree;
+$('buy-4h').onclick=()=>buyPass('four_hour');
+$('buy-24h').onclick=()=>buyPass('twenty_four_hour');
+$('show-choices').onclick=showChoices;
+$('resume-workspace').onclick=showWorkspace;
+$('toggle-raci').onclick=()=>{const p=$('raci-panel');p.hidden=!p.hidden;$('toggle-raci').textContent=p.hidden?'Open RACI matrix':'Hide RACI matrix';if(!p.hidden)p.scrollIntoView({behavior:'smooth',block:'start'});};
+$('refresh-access').onclick=async()=>{const d=await refreshAccess();if(d?.paid){$('refresh-access').hidden=true;showWorkspace();choiceMessage('');}else if(d)choiceMessage('Payment confirmation is still processing. Please refresh shortly.');};
+$('recover-access').onclick=async()=>{if(accessBusy)return;setBusy(true);try{const d=await accessCall('recover',{code:$('recover-code').value.trim()});$('recover-code').value='';displayAccess(d);showWorkspace();choiceMessage('');}catch(err){choiceMessage(err.message);}finally{setBusy(false);}};
+$('copy-access-code').onclick=async()=>{if(!activeAccess?.accessCode)return;try{await navigator.clipboard.writeText(activeAccess.accessCode);$('access-status').textContent='Private access code copied. Keep it somewhere safe.';}catch{$('access-status').textContent='Clipboard unavailable. Please contact us for recovery assistance.';}};
+async function init(){
+ if(isPrivate){showWorkspace();return;}
+ const plan=params.get('plan'),checkout=params.get('checkout');
+ if(plan||checkout){const clean=new URL(location.href);clean.searchParams.delete('plan');clean.searchParams.delete('checkout');history.replaceState(null,'',clean);}
+ if(plan==='four_hour'||plan==='twenty_four_hour'){await buyPass(plan);return;}
+ if(plan==='free'){await startFree();return;}
+ const d=await refreshAccess();
+ if(d?.paid){showWorkspace();choiceMessage('');}
+ else if(checkout==='success'){$('refresh-access').hidden=false;choiceMessage('Checking payment confirmation…');for(let attempt=0;attempt<5;attempt++){await new Promise(resolve=>setTimeout(resolve,2500));if(workspaceOpen)return;const updated=await refreshAccess();if(updated?.paid){$('refresh-access').hidden=true;showWorkspace();choiceMessage('');return;}}choiceMessage('Payment confirmation is still processing. Refresh access shortly or contact us.');}
+ else if(checkout==='cancel')choiceMessage('Checkout canceled. No new pass was activated.');
+}
+init();
+</script></body></html>
