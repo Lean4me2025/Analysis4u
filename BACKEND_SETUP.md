@@ -20,3 +20,8 @@ Verify three successful introductory answers then denial; free failed responses 
 Only after test checks pass, configure an isolated production datastore, distinct session secret, production Stripe restricted key, production webhook signing secret, production price IDs and base URL https://analysis4u.net. Register the production webhook destination and verify it; do not enable public Checkout until live AI and durable access are ready. Set a cost budget and verify the applicable tax treatment. Current catalog prices are 19.99 USD for four hours and 29.00 USD for 24 hours; neither is recurring.
 
 This version associates introductory questions with a signed browser cookie (180-day expiration) and limits introduction abuse by network; it does not establish a legal identity. Paid access can be recovered on another computer with its private access code. Full refunds and disputes revoke the affected grant. Customers should keep their private code or contact support with their Stripe receipt if they lose it. Paid rate limit: 30 questions per one-hour window. Activation begins when the successful payment event is fulfilled. No payment is accepted solely on client-side signals.
+
+
+## Access timer acceptance checks
+
+The advisor header displays the exact server-recorded expiration in the browser's local time zone, including seconds, and a persistent countdown. Reload, tab changes and access-code recovery must not restart the pass. At zero, new paid requests are denied (HTTP 402); users may copy/download existing results, purchase another pass, or explicitly select any remaining complimentary questions. Requests admitted before expiration are allowed to finish; no new paid question may begin at or after expiration. Sandbox and production remain separate.

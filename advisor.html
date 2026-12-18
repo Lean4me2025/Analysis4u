@@ -13,8 +13,22 @@
 
 .pareto-chart{margin-top:20px;border:1px solid #cbd5e1;border-radius:12px;background:white;padding:16px;white-space:normal}.pareto-chart h3{margin:0 0 4px}.pareto-scroll{overflow-x:auto;margin:12px 0}.pareto-scroll canvas{display:block;height:auto}.answer-table{min-width:440px;font-size:.92rem;white-space:normal}.answer-table td{text-align:right}.answer-table td:first-child{text-align:left}.answer-table th{white-space:normal}.ai-rendered{white-space:normal}.ai-rendered h4{color:#123047;margin:15px 0 4px;font-size:1.05rem}.ai-rendered p{margin:6px 0}.ai-rendered hr{border:0;border-top:1px solid #d8e3ec}.pareto-manual{margin-top:18px;border-top:1px solid #cad8e4;padding-top:14px}.pareto-manual summary{cursor:pointer;font-weight:700;color:#102c46}.pareto-manual textarea{font-family:monospace}
 .stat-chart ul{padding-left:22px;margin:12px 0;color:#334155}.stat-chart li{margin:6px 0}.stat-chart .answer-table th:first-child,.stat-chart .answer-table td:first-child{text-align:left}.stat-chart .answer-table th:last-child,.stat-chart .answer-table td:last-child{text-align:left}.stat-chart button{margin:5px 5px 8px 0}.stats-inputs{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-bottom:10px}.stat-chart .pareto-scroll{background:#fff}
+/* Paid access is independent of transient question and clipboard status messages. */
+.pass-bar{width:min(1120px,92%);margin:12px auto 0;padding:12px 16px;border:1px solid #86b899;border-left:5px solid #2f855a;border-radius:10px;background:#effaf2;color:#163b2b;display:flex;align-items:center;justify-content:space-between;gap:10px 20px;flex-wrap:wrap}
+.pass-bar[data-state="ending"]{border-color:#d69e2e;background:#fff7df;color:#62430c}
+.pass-bar[data-state="expired"]{border-color:#bd6060;background:#fff1f1;color:#792727}
+.pass-bar-label{display:block;font-size:.83rem;font-weight:700}
+.pass-time{font-size:1.55rem;font-weight:800;font-variant-numeric:tabular-nums;line-height:1.15;white-space:nowrap}
+.pass-expiry strong{display:block;font-size:1rem;line-height:1.35}
+.pass-bar button{flex-shrink:0;font-size:.88rem}
+@media(max-width:700px){.pass-bar{padding:8px 12px;margin-top:8px;gap:6px 12px}.pass-time{font-size:1.3rem}.pass-expiry strong{font-size:.88rem}.pass-bar-label{font-size:.75rem}.site-header{padding:10px 0}}
 </style></head><body>
-<header class="site-header"><div class="container nav-container"><div class="brand"><h1>Analysis4U</h1><p>Lean &amp; Six Sigma Improvement Associates</p></div><nav class="nav-links"><a href="index.html">Home</a><a href="services.html">Services</a><a href="contact.html">Contact</a></nav></div></header>
+<header class="site-header"><div class="container nav-container"><div class="brand"><h1>Analysis4U</h1><p>Lean &amp; Six Sigma Improvement Associates</p></div><nav class="nav-links"><a href="index.html">Home</a><a href="services.html">Services</a><a href="contact.html">Contact</a></nav></div>
+<div id="pass-bar" class="pass-bar no-print" hidden aria-label="Paid access details">
+ <div><span id="pass-state" class="pass-bar-label" role="status">Access activated</span><span id="pass-countdown" class="pass-time" role="timer" aria-live="off">00:00:00</span><span class="pass-bar-label">Time remaining</span></div>
+ <div class="pass-expiry"><span id="pass-expiry-label" class="pass-bar-label">Access ends (local time)</span><strong><time id="pass-expiry"></time></strong><span class="pass-bar-label">One-time payment · No automatic renewal</span></div>
+ <button id="pass-options" type="button" hidden>View access options</button>
+</div></header>
 <main class="advisor">
 <section id="choices" class="no-print">
 <div class="choice-heading"><h2>Your AI Lean Six Sigma Black Belt Advisor</h2><p>Choose your access and get practical answers.</p></div>
@@ -71,6 +85,7 @@ render();
 
 // Private AI preview: the server, not the browser, protects inference access.
 let conversation=[], pending=false, publicAccess=false, activeAccess=null, accessBusy=false;
+let complimentarySelected=false, passDeadline=0, serverClock=null, passEnded=false, passEndLabel='';
 const aiStatus=$('ai-status');
 function parseAdvisor(raw,compute=true){const stat=Analysis4UStats.extract(raw,compute),p=Analysis4UPareto.extract(stat.content);return {...p,stats:stat.models,statErrors:stat.errors,statMarker:stat.marker};}
 const answerText=m=>[m.content,...(m.stats||[]).map(Analysis4UStats.report)].filter(Boolean).join('\n\n');
@@ -78,11 +93,11 @@ function showConversation(){
   const t=$('ai-transcript');t.replaceChildren();
   for(const m of conversation){const el=make('div');el.className='ai-message '+m.role;el.append(make('strong',m.role==='user'?'Your question':'AI Black Belt Advisor'));if(m.role==='assistant'){for(const stat of m.stats||[])Analysis4UStats.render(el,stat);if(m.statErrors?.length){const b=make('button','Open statistical calculator');b.type='button';b.onclick=()=>{$('stats-manual').open=true;$('stats-values').focus();};el.append(make('p','Statistical inputs need correction: '+m.statErrors.join(' ')),b);}}const body=make('div');if(m.role==='assistant'){body.className='ai-rendered';Analysis4UPareto.appendMarkdown(body,m.content);}else body.textContent=m.content;el.append(body);if(m.chart)Analysis4UPareto.render(el,m.chart);if(m.marker&&!m.chart){const b=make('button','Open Pareto chart builder');b.type='button';b.onclick=()=>{$('pareto-manual').open=true;$('pareto-values').focus();};el.append(make('p','The chart data could not be validated. Enter or correct the values below.'),b);}t.append(el);}
   const hasAnswer=conversation.some(m=>m.role==='assistant');$('ai-copy').disabled=!hasAnswer||pending;$('ai-download').disabled=!hasAnswer||pending;
-  $('ai-send').disabled=pending;$('ai-clear').disabled=pending;
+  updateAskAvailability();$('ai-clear').disabled=pending;
 }
 document.querySelectorAll('[data-question]').forEach(b=>b.onclick=()=>{$('ai-question').value=b.dataset.question;$('ai-question').focus()});
 $('ai-form').addEventListener('submit',async e=>{
- e.preventDefault();if(pending)return;
+ e.preventDefault();if(pending)return;renderPassTimer();if(publicAccess&&!canAsk()){aiStatus.textContent='Paid access has ended or no complimentary questions remain. Choose your access to continue.';return;}
  const q=$('ai-question').value.trim(),code=publicAccess?'':$('ai-code').value;
  if(!q||(!publicAccess&&!code))return;if(conversation.length>=10){aiStatus.textContent='Start a new conversation after five questions.';return;}
  pending=true;aiStatus.textContent='Question received. Preparing your answer…';showConversation();
@@ -93,7 +108,7 @@ $('ai-form').addEventListener('submit',async e=>{
  const progress=setInterval(()=>{const elapsed=Math.floor((Date.now()-started)/1000);aiStatus.textContent=partial?'Receiving your answer…':'The advisor is working on your question ('+elapsed+' seconds)…';},3000);
  const next=[...conversation,{role:'user',content:q}];
  try{
-  const r=await fetch('/api/advisor',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({previewCode:code,messages:next.map(m=>({role:m.role,content:m.role==='assistant'?answerText(m).slice(0,14000):m.content})),stream:true}),signal:controller.signal});
+  const r=await fetch('/api/advisor',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({previewCode:code,accessType:publicAccess?(complimentarySelected?'complimentary':'paid'):undefined,messages:next.map(m=>({role:m.role,content:m.role==='assistant'?answerText(m).slice(0,14000):m.content})),stream:true}),signal:controller.signal});
   if(!r.ok||!r.headers.get('content-type')?.includes('application/x-ndjson')){
    let result;try{result=await r.json();}catch{throw new Error('The advisor did not return a readable response. Please retry.');}
    if(!r.ok||typeof result.answer!=='string')throw new Error(result.error||'No answer was returned.');
@@ -164,15 +179,66 @@ function showWorkspace(){
  $('show-choices').hidden=isPrivate;
  if(isPrivate){$('access-status').textContent='Private technical preview';$('raci-panel').hidden=false;$('toggle-raci').textContent='Hide RACI matrix';}
 }
+function estimatedServerNow(){
+ if(!serverClock)return Date.now();
+ return serverClock.now+Math.max(0,performance.now()-serverClock.monotonic,Date.now()-serverClock.wall);
+}
+function canAsk(){
+ if(!publicAccess)return true;
+ return Boolean((activeAccess?.paid&&!passEnded&&passDeadline>estimatedServerNow())||
+  (complimentarySelected&&activeAccess?.freeRemaining>0));
+}
+function updateAskAvailability(){$('ai-send').disabled=pending||!canAsk();}
+function renderPassTimer(){
+ if(!publicAccess||!passDeadline)return;
+ const remaining=Math.max(0,passDeadline-estimatedServerNow());
+ const expired=passEnded||remaining<=0;
+ if(expired&&!passEnded){
+  passEnded=true;passEndLabel='Access ended';complimentarySelected=false;
+  $('access-status').textContent='Your paid access has expired. Choose a new pass or start any remaining complimentary questions.';
+  $('recovery-display').hidden=true;$('fair-use-note').hidden=true;
+  if(!workspaceOpen)choiceMessage('Your paid pass has expired. Choose how to continue.');
+  refreshAccess(); // Reconcile with the authoritative server without restarting the timer.
+ }
+ const seconds=expired?0:Math.ceil(remaining/1000);
+ const parts=[Math.floor(seconds/3600),Math.floor(seconds%3600/60),seconds%60];
+ $('pass-countdown').textContent=parts.map(n=>String(n).padStart(2,'0')).join(':');
+ const state=expired?'expired':remaining<=300000?'ending':'active';
+ $('pass-bar').dataset.state=state;
+ const label=(expired?(passEndLabel||'Access ended'):remaining<=300000?'Access ending soon':'Access activated')+(activeAccess?.testMode?' · Sandbox test':'');
+ if($('pass-state').textContent!==label)$('pass-state').textContent=label;
+ $('pass-expiry-label').textContent=expired?'Access ended (local time)':'Access ends (local time)';
+ $('pass-options').hidden=!expired;
+ updateAskAvailability();
+}
 function displayAccess(data){
  publicAccess=true;activeAccess=data;
+ serverClock={now:Number(data.serverNow)||Date.now(),monotonic:performance.now(),wall:Date.now()};
  $('test-mode-notice').hidden=!data.testMode;
- $('access-status').textContent=data.paid?'Active pass — expires '+new Date(data.expiresAt).toLocaleString()+'.':data.freeRemaining+' of 3 complimentary questions remaining.';
+ if(data.paid&&Number(data.expiresAt)>0){
+  passDeadline=Number(data.expiresAt);passEnded=false;passEndLabel='';complimentarySelected=false;
+ }else if(Number(data.expiredAt)>0){
+  passDeadline=Number(data.expiredAt);passEnded=true;passEndLabel='Access ended';
+ }else if(passDeadline){
+  // Server revoked or removed the previous grant before its original expiration.
+  passDeadline=Math.min(passDeadline,estimatedServerNow());passEnded=true;passEndLabel='Access ended';
+ }
+ if(passDeadline){
+  const expiry=new Date(passDeadline);$('pass-expiry').dateTime=expiry.toISOString();
+  $('pass-expiry').textContent=expiry.toLocaleString(undefined,{year:'numeric',month:'short',day:'numeric',hour:'numeric',minute:'2-digit',second:'2-digit',timeZoneName:'short'});
+  $('pass-bar').hidden=false;
+ }
+ $('access-status').textContent=data.paid?'Paid access is active.':complimentarySelected?data.freeRemaining+' of 3 complimentary questions remaining.':passEnded?'Paid access has ended. Choose an access option to continue.':data.freeRemaining+' of 3 complimentary questions remaining.';
  $('recovery-display').hidden=!data.paid||!data.accessCode;
  $('fair-use-note').hidden=!data.paid;
  $('return-workspace').hidden=!data.paid&&!conversation.length;
- if(!data.paid&&data.freeRemaining===0&&workspaceOpen){$('access-status').textContent='Your complimentary questions are used. Choose a paid pass to continue.';}
+ if(!data.paid&&data.freeRemaining===0&&workspaceOpen)$('access-status').textContent='Your complimentary questions are used. Choose a paid pass to continue.';
+ renderPassTimer();updateAskAvailability();
 }
+$('pass-options').onclick=showChoices;
+setInterval(renderPassTimer,1000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&publicAccess){renderPassTimer();refreshAccess();}});
+window.addEventListener('pageshow',e=>{if(e.persisted&&publicAccess){renderPassTimer();refreshAccess();}});
 function previewUnavailable(){choiceMessage(activeAccess?.testMode?'Sandbox checkout configuration is not ready. No real payment is collected.':'Access is not yet available in this development preview. No payment is collected.');}
 function setBusy(b){accessBusy=b;for(const id of ['start-free','buy-4h','buy-24h','recover-access','refresh-access'])$(id).disabled=b;}
 async function refreshAccess(){
@@ -182,7 +248,7 @@ async function refreshAccess(){
 }
 async function startFree(){
  if(accessBusy)return;setBusy(true);choiceMessage('Opening your advisor…');
- try{const d=await accessCall('status');displayAccess(d);if(d.paid||d.freeRemaining>0){showWorkspace();choiceMessage('');$('ai-question').focus();}else choiceMessage('Your 3 free questions have been used. Choose a paid pass to continue.');}
+ try{const d=await accessCall('status');displayAccess(d);if(d.paid||d.freeRemaining>0){complimentarySelected=!d.paid; if(complimentarySelected)$('access-status').textContent=d.freeRemaining+' of 3 complimentary questions remaining.';updateAskAvailability();showWorkspace();choiceMessage('');$('ai-question').focus();}else choiceMessage('Your 3 free questions have been used. Choose a paid pass to continue.');}
  catch{previewUnavailable();}finally{setBusy(false);}
 }
 async function buyPass(plan){

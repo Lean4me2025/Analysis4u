@@ -80,7 +80,7 @@ export default {async fetch(request){
   if(total>32000)return reply(400,{error:'Conversation is too long. Clear it and start a new topic.'});
   const auth=process.env.AI_GATEWAY_API_KEY||request.headers.get('x-vercel-oidc-token')||process.env.VERCEL_OIDC_TOKEN;if(!auth)return reply(503,{error:'AI Gateway credentials are not configured for this deployment.'});
   let resv,db;
-  if(!privateMode){try{const session=sessionFrom(request);if(session.newCookie)return reply(401,{error:'Initialize your access session by refreshing the advisor page.'});db=redis();resv=await reserveQuestion(db,session.id,request);if(resv.result<=0)return reply(resv.result===0?402:429,{error:resv.result===0?'Your 3 complimentary questions have been used. Choose a timed pass to continue.':resv.result===-2?'Your pass has reached its 30-questions-per-hour fair-use limit. Try again later.':'This network has reached its introductory-question limit. Please try later or choose a pass.'});}catch(e){console.error('Analysis4U access reservation failed',e?.name||'Error');return reply(503,{error:'Access tracking is temporarily unavailable.'});}}
+  if(!privateMode){try{const session=sessionFrom(request);if(session.newCookie)return reply(401,{error:'Initialize your access session by refreshing the advisor page.'});db=redis();resv=await reserveQuestion(db,session.id,request,body.accessType==='paid'?'paid':body.accessType==='complimentary'?'complimentary':'');if(resv.result<=0)return reply(resv.result===0||resv.result===-3?402:429,{error:resv.result===-3?'Your paid access has ended. Choose another timed pass or explicitly start any remaining complimentary questions.':resv.result===0?'Your 3 complimentary questions have been used. Choose a timed pass to continue.':resv.result===-2?'Your pass has reached its 30-questions-per-hour fair-use limit. Try again later.':'This network has reached its introductory-question limit. Please try later or choose a pass.'});}catch(e){console.error('Analysis4U access reservation failed',e?.name||'Error');return reply(503,{error:'Access tracking is temporarily unavailable.'});}}
   if(body.stream===true)return streamAnswer({auth,messages,db,resv});
   let answered=false;const started=Date.now();
   try{
@@ -91,4 +91,5 @@ export default {async fetch(request){
   }catch(e){console.error('Analysis4U inference failed',e?.name||'Error');return reply(502,{error:'AI service temporarily unavailable. Please try again later.'});}
   finally{if(!answered&&resv?.result===1){try{await releaseQuestion(db,resv);}catch(e){console.error('Analysis4U failed to release complimentary question',e?.name||'Error');}}}
 }};
+
 
