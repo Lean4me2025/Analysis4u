@@ -71,17 +71,43 @@ function showConversation(){
 }
 document.querySelectorAll('[data-question]').forEach(b=>b.onclick=()=>{$('ai-question').value=b.dataset.question;$('ai-question').focus()});
 $('ai-form').addEventListener('submit',async e=>{
-  e.preventDefault();if(pending)return;const q=$('ai-question').value.trim(),code=publicAccess?'':$('ai-code').value;
-  if(!q||(!publicAccess&&!code))return;if(conversation.length>=10){aiStatus.textContent='Start a new conversation after five questions.';return;}
-  pending=true;aiStatus.textContent='The advisor is preparing your answer…';showConversation();
-  const controller=new AbortController();const started=Date.now();const deadline=setTimeout(()=>controller.abort(),60000);const progress=setInterval(()=>{const elapsed=Math.floor((Date.now()-started)/1000);aiStatus.textContent=elapsed<12?'The advisor is preparing your answer…':`Still working on your answer (${elapsed} seconds). Detailed implementation plans may take longer.`;},3000);
-  const next=[...conversation,{role:'user',content:q}];
-  try{
-    const r=await fetch('/api/advisor',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({previewCode:code,messages:next}),signal:controller.signal});
-    let result;try{result=await r.json();}catch{throw new Error('The advisor did not return a readable response. Please try again.');}if(!r.ok||typeof result.answer!=='string')throw new Error(result.error||'No answer was returned.');
-    conversation=[...next,{role:'assistant',content:result.answer}];$('ai-question').value='';aiStatus.textContent=result.truncated?'Answer received, but it reached the length limit. Ask a follow-up to continue.':'Answer received. Copy or download it, or ask a follow-up.';
-  }catch(err){aiStatus.textContent=err.name==='AbortError'?'The request took too long. Your question is still here; please try again.':err.message||'Could not connect to the advisor. Try again later.';}
-  finally{clearTimeout(deadline);clearInterval(progress);pending=false;showConversation();if(publicAccess)await refreshAccess();}
+ e.preventDefault();if(pending)return;
+ const q=$('ai-question').value.trim(),code=publicAccess?'':$('ai-code').value;
+ if(!q||(!publicAccess&&!code))return;if(conversation.length>=10){aiStatus.textContent='Start a new conversation after five questions.';return;}
+ pending=true;aiStatus.textContent='Question received. Preparing your answer…';showConversation();
+ const questionEl=make('div');questionEl.className='ai-message user';questionEl.append(make('strong','Your question'),make('div',q));$('ai-transcript').append(questionEl);
+ const answerEl=make('div');answerEl.className='ai-message assistant';const answerBody=make('div','Waiting for advisor…');answerEl.append(make('strong','AI Black Belt Advisor'),answerBody);$('ai-transcript').append(answerEl);
+ const controller=new AbortController(),started=Date.now();let partial='',complete=false,truncated=false;
+ const deadline=setTimeout(()=>controller.abort(),60000);
+ const progress=setInterval(()=>{const elapsed=Math.floor((Date.now()-started)/1000);aiStatus.textContent=partial?'Receiving your answer…':'The advisor is working on your question ('+elapsed+' seconds)…';},3000);
+ const next=[...conversation,{role:'user',content:q}];
+ try{
+  const r=await fetch('/api/advisor',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({previewCode:code,messages:next,stream:true}),signal:controller.signal});
+  if(!r.ok||!r.headers.get('content-type')?.includes('application/x-ndjson')){
+   let result;try{result=await r.json();}catch{throw new Error('The advisor did not return a readable response. Please retry.');}
+   if(!r.ok||typeof result.answer!=='string')throw new Error(result.error||'No answer was returned.');
+   partial=result.answer;complete=true;truncated=Boolean(result.truncated);
+  }else{
+   const reader=r.body.getReader(),decoder=new TextDecoder();let buffer='';
+   const line=raw=>{if(!raw.trim())return;const event=JSON.parse(raw);
+    if(event.type==='delta'&&typeof event.text==='string'){partial+=event.text;answerBody.textContent=partial;aiStatus.textContent='Receiving your answer…';}
+    if(event.type==='done'){complete=true;truncated=Boolean(event.truncated);}
+    if(event.type==='error')throw new Error(event.error||'The answer was interrupted. Please retry.');
+   };
+   try{
+    while(!complete){const {done,value}=await reader.read();buffer+=decoder.decode(value,{stream:!done});const lines=buffer.split('\n');buffer=lines.pop()||'';for(const raw of lines)line(raw);if(done){if(buffer.trim())line(buffer);break;}}
+   }finally{try{await reader.cancel();}catch{}}
+  }
+  if(!complete||!partial.trim())throw new Error('The answer was interrupted before completion. Please retry.');
+  conversation=[...next,{role:'assistant',content:partial.trim()}];$('ai-question').value='';
+  aiStatus.textContent=truncated?'Answer received, but it reached the length limit. Ask a follow-up to continue.':'Answer received. Copy or download it, or ask a follow-up.';
+ }catch(err){
+  complete=false;aiStatus.textContent=(err.name==='AbortError'?'The request took too long.':err.message||'The answer was interrupted.')+(partial?' The partial answer is visible below.':'')+' Your question is retained; please retry.';
+ }finally{
+  clearTimeout(deadline);clearInterval(progress);pending=false;showConversation();
+  if(!complete&&partial){const label=make('div');label.className='ai-message assistant';label.append(make('strong','Incomplete answer — not finalized'),make('div',partial));$('ai-transcript').append(label);}
+  if(publicAccess)await refreshAccess();
+ }
 });
 $('ai-clear').onclick=()=>{conversation=[];aiStatus.textContent='New conversation started.';showConversation();$('ai-question').focus()};
 $('ai-copy').onclick=async()=>{const last=conversation.filter(m=>m.role==='assistant').at(-1);if(!last)return;try{await navigator.clipboard.writeText(last.content);aiStatus.textContent='Answer copied.';}catch{aiStatus.textContent='Copy is not available; select the answer text or use Download conversation.';}};
